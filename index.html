@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIP HAPPENS // ME190 — Hybrid Hand-Actuated Espresso Machine</title>
+<meta name="description" content="Hybrid hand-actuated espresso machine — ME 190 senior capstone, CSU Sacramento. 9 bar, 120:1 mechanical advantage, 58 mm portafilter. Team Sip Happens, Spring 2026.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<style>
+/* ================================================================
+   ME190 SIP HAPPENS — senior project site
+   Hybrid Hand-Actuated Espresso Machine
+   Group 1 · CSU Sacramento · Spring 2026
+   Palette: ice blue + white + black (light) with a black HUD zone
+   Accent: crema (the only warm tone — the organic signature)
+   ================================================================ */
+:root{
+  --paper:    #f2f6fb;
+  --white:    #ffffff;
+  --ink:      #0a0f16;
+  --ink-soft: #1a2330;
+  --ice:      #a8cdec;
+  --ice-mid:  #5e9fd6;
+  --ice-hot:  #2e7fc2;
+  --brand:    #3060c0;
+  --crema:    #c8873c;
+  --crema-soft:#e9d3b3;
+  --void:     #05080d;
+  --panel:    #0a0f18;
+  --panel-2:  #0e1522;
+  --line-d:   #223349;
+  --line-l:   #c9d9ea;
+  --text-d:   #eaf2fb;
+  --muted-d:  #7e93ab;
+  --muted-l:  #5d7188;
+  --display:  'Oswald', sans-serif;
+  --mono:     'JetBrains Mono', monospace;
+  --body:     'Inter', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:15px;line-height:1.55;
+  overflow-x:hidden;position:relative;
+}
+/* ---------- global FX: grid + scanlines ---------- */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(to right, rgba(46,127,194,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46,127,194,.055) 1px, transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%, #000 40%, transparent 100%);
+          mask-image:radial-gradient(ellipse 90% 80% at 50% 40%, #000 40%, transparent 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.5;
+  background:repeating-linear-gradient(0deg, rgba(10,15,22,.022) 0 1px, transparent 1px 3px);
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- glitch wordmark ---------- */
+.glitch{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  position:relative;display:inline-block;line-height:.94;letter-spacing:.01em;
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+}
+.glitch::before{color:var(--ice-hot);z-index:-1;animation:gl-a 3.1s infinite steps(2,end)}
+.glitch::after{color:var(--crema);z-index:-2;animation:gl-b 2.7s infinite steps(2,end)}
+@keyframes gl-a{
+  0%,86%{transform:translate(0,0);clip-path:inset(0 0 0 0);opacity:.55}
+  87%{transform:translate(-3px,1px);clip-path:inset(12% 0 58% 0)}
+  90%{transform:translate(2px,-1px);clip-path:inset(64% 0 8% 0)}
+  93%{transform:translate(-1px,2px);clip-path:inset(30% 0 40% 0)}
+  96%,100%{transform:translate(0,0);clip-path:inset(0 0 0 0);opacity:.55}
+}
+@keyframes gl-b{
+  0%,80%{transform:translate(0,0);clip-path:inset(0 0 0 0);opacity:.5}
+  81%{transform:translate(3px,-2px);clip-path:inset(48% 0 22% 0)}
+  85%{transform:translate(-2px,1px);clip-path:inset(5% 0 78% 0)}
+  89%{transform:translate(1px,2px);clip-path:inset(70% 0 4% 0)}
+  92%,100%{transform:translate(0,0);clip-path:inset(0 0 0 0);opacity:.5}
+}
+.glitch:hover::before{animation:gl-a .45s infinite steps(2,end)}
+.glitch:hover::after{animation:gl-b .38s infinite steps(2,end)}
+
+/* ---------- micro labels ---------- */
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted-l);display:flex;align-items:center;gap:10px}
+.eyebrow .sep{color:var(--ice-hot)}
+.live-dot{width:7px;height:7px;background:var(--crema);display:inline-block;animation:blip 1.6s infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- brackets ---------- */
+.brk{position:relative}
+.brk::before,.brk::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none}
+.brk::before{top:-1px;left:-1px;border-top:2px solid var(--ice-hot);border-left:2px solid var(--ice-hot)}
+.brk::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--ice-hot);border-right:2px solid var(--ice-hot)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  border-bottom:1px solid var(--line-l);
+  background:rgba(255,255,255,.7);backdrop-filter:blur(6px);
+  position:sticky;top:0;z-index:10;
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:17px}
+.brand-mug{width:27px;height:24px;flex:none;object-fit:contain;display:block}
+.brand .b-sep{color:var(--brand)}
+.status{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted-l);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+
+/* ---------- hero ---------- */
+.hero{padding-top:60px;padding-bottom:48px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero .ghost{
+  position:absolute;right:-30px;top:-10px;font-family:var(--display);font-weight:700;
+  font-size:150px;line-height:1;color:rgba(46,127,194,.06);user-select:none;pointer-events:none;
+}
+.hero h1{font-size:clamp(40px,6.4vw,84px);margin:14px 0 6px}
+.hero h1 .accent{color:var(--brand)}
+.hero .h2{
+  font-family:var(--display);font-weight:600;font-size:clamp(17px,2.2vw,26px);
+  text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:18px;
+}
+.hero .h2 .i{color:var(--ice-hot)}
+.hero .sub{max-width:560px;color:var(--muted-l);font-size:15.5px}
+.hero .sub strong{color:var(--ink-soft)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--line-l);background:var(--white);color:var(--muted-l);
+  padding:7px 12px;
+}
+.tag.hot{border-color:var(--ice-hot);color:var(--ice-hot);background:rgba(46,127,194,.06)}
+.tag.crema{border-color:var(--crema);color:var(--crema);background:rgba(200,135,60,.07)}
+/* hero photo */
+.hero-fig{position:relative}
+.hero-fig .frame{
+  position:relative;background:var(--white);border:1px solid var(--line-l);
+  padding:12px;box-shadow:10px 12px 0 rgba(10,15,22,.07);
+}
+.hero-fig img{display:block;width:100%;height:auto}
+.hero-fig figcaption{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted-l);padding:11px 4px 2px;display:flex;justify-content:space-between;
+}
+.hero-fig figcaption b{color:var(--ice-hot);font-weight:500}
+
+/* ---------- stat readouts ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:52px}
+.stat{background:linear-gradient(180deg,#fff,var(--white));border:1px solid var(--line-l);padding:18px 18px 15px;position:relative}
+.stat .v{font-family:var(--display);font-weight:700;font-size:42px;line-height:.95;color:var(--ice-hot);letter-spacing:.01em}
+.stat .v small{font-size:17px;color:var(--ink-soft);font-weight:500}
+.stat.crema .v{color:var(--crema)}
+.stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted-l);text-transform:uppercase;margin-top:9px}
+.stat .bar{display:flex;gap:3px;margin-top:11px}
+.stat .bar i{width:9px;height:6px;background:var(--ice-hot)}
+.stat.crema .bar i{background:var(--crema)}
+.stat .bar i.off{background:var(--line-l)}
+
+/* ---------- dark HUD zone ---------- */
+.hud{
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 0%, rgba(46,127,194,.14), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 10% 100%, rgba(200,135,60,.07), transparent 60%),
+    linear-gradient(180deg,var(--panel-2),var(--void));
+  color:var(--text-d);padding:64px 0 70px;position:relative;
+  border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);
+}
+.hud::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right, rgba(168,205,236,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168,205,236,.05) 1px, transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+          mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+}
+.hud .eyebrow{color:var(--muted-d)}
+.hud h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,44px);text-transform:uppercase;margin:12px 0 30px;letter-spacing:.015em}
+.hud h2 .accent{color:var(--ice-hot)}
+.hud-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;position:relative}
+/* test plan panel */
+.testplan{margin-top:16px}
+.tp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+.tp{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:baseline;padding:8px 2px;border-bottom:1px solid var(--line-d);font-size:12.5px;color:var(--muted-d)}
+.tp .w{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ice-hot)}
+.tp .t b{color:var(--text-d);font-weight:600}
+.tp.hot .w{color:var(--crema)}
+.tp.hot .t{color:var(--text-d)}
+.panel{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line-d);padding:22px;position:relative;
+}
+.panel .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d)}
+.panel .p-head b{color:var(--ice-hot);font-weight:500}
+.panel img{display:block;width:100%;height:auto;border:1px solid var(--line-d)}
+.panel .fig-cap{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-d);margin-top:10px}
+.panel .fig-cap b{color:var(--ice-hot);font-weight:500}
+
+/* gauge */
+.gauge{display:flex;gap:4px;margin:6px 0 4px}
+.gauge i{flex:1;height:26px;background:rgba(168,205,236,.10);position:relative}
+.gauge i.on{background:linear-gradient(180deg,var(--ice-mid),var(--ice-hot))}
+.gauge i.on.peak{background:linear-gradient(180deg,#7fb8e6,var(--ice-hot));box-shadow:0 0 12px rgba(46,127,194,.45)}
+.gauge i::after{content:"";position:absolute;inset:auto 0 -6px 0;height:1px;background:var(--line-d)}
+.readout{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.readout .big{font-family:var(--display);font-weight:700;font-size:54px;line-height:1;color:var(--text-d)}
+.readout .big small{font-size:20px;color:var(--muted-d);font-weight:500}
+.readout .unit{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted-d);text-transform:uppercase}
+.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--muted-d);margin-top:8px;letter-spacing:.08em}
+
+/* steam cup */
+.cup-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:170px;margin-top:18px}
+.steam{stroke:var(--ice-mid);stroke-width:2;fill:none;stroke-linecap:round;opacity:0}
+.steam.s1{animation:steam 3.2s ease-in-out infinite}
+.steam.s2{animation:steam 3.2s ease-in-out .9s infinite}
+.steam.s3{animation:steam 3.2s ease-in-out 1.7s infinite}
+@keyframes steam{
+  0%{transform:translateY(8px);opacity:0}
+  35%{opacity:.75}
+  100%{transform:translateY(-26px);opacity:0}
+}
+.cup{stroke:var(--ice-mid);fill:none;stroke-width:2.5}
+.crema-arc{stroke:var(--crema);fill:rgba(200,135,60,.14);stroke-width:2.5}
+.cup-cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted-d);text-transform:uppercase;text-align:center}
+.cup-cap b{color:var(--crema);font-weight:500}
+
+/* spec rows */
+.specs{margin-top:26px;border-top:1px solid var(--line-d)}
+.spec{
+  display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;
+  padding:11px 2px;border-bottom:1px solid var(--line-d);font-size:13.5px;color:var(--text-d);
+}
+.spec .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted-d);text-transform:uppercase}
+.spec .val{font-family:var(--display);font-weight:600;font-size:16.5px;text-transform:uppercase;letter-spacing:.02em}
+.spec .val .c{color:var(--crema)}
+.spec .val .i{color:var(--ice-hot)}
+
+/* ---------- process steps ---------- */
+.process{padding:64px 0 20px}
+.process .eyebrow{color:var(--muted-l)}
+.process h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin:12px 0 34px}
+.process h2 .accent{color:var(--brand)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:44px}
+.step{background:var(--white);border:1px solid var(--line-l);padding:24px 22px;position:relative}
+.step .n{font-family:var(--display);font-weight:700;font-size:15px;color:var(--ice-hot);letter-spacing:.1em}
+.step .n b{font-size:30px;color:var(--ink)}
+.step h3{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;margin:10px 0 8px;letter-spacing:.03em}
+.step h3 .i{color:var(--ice-hot)}
+.step p{font-size:13.5px;color:var(--muted-l)}
+.step p strong{color:var(--ink-soft)}
+.step .foot{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--crema);margin-top:14px}
+.step:nth-child(2) .foot{color:var(--ice-hot)}
+
+/* ---------- gallery ---------- */
+.gallery{padding:20px 0 64px}
+.gallery h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin:12px 0 30px}
+.gallery h2 .accent{color:var(--brand)}
+.g-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.g-item{background:var(--white);border:1px solid var(--line-l);padding:12px}
+.g-item img{display:block;width:100%;height:240px;object-fit:cover}
+.g-item.drawing img{object-fit:contain;background:#fff;border:1px solid var(--line-l);padding:8px}
+.g-item figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-l);padding:11px 4px 2px;display:flex;justify-content:space-between}
+.g-item figcaption b{color:var(--ice-hot);font-weight:500}
+
+/* ---------- team ---------- */
+.team{
+  padding:64px 0 40px;position:relative;
+  background-color:var(--white);
+  background-image:
+    linear-gradient(to right, rgba(48,96,192,.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48,96,192,.06) 1px, transparent 1px);
+  background-size:40px 40px;
+  border-top:1px solid var(--line-l);
+}
+.team .eyebrow{color:var(--muted-l)}
+.team h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin:12px 0 10px}
+.team h2 .accent{color:var(--brand)}
+.team .lead{color:var(--muted-l);max-width:640px;margin-bottom:34px;font-size:14.5px}
+.team .lead strong{color:var(--ink-soft)}
+.tags{display:flex;flex-wrap:wrap;gap:26px 22px;justify-content:center}
+.tagcard{
+  background:var(--white);border:3px solid var(--ink);border-radius:16px;
+  padding:20px 26px 20px;min-width:250px;max-width:300px;flex:1 1 240px;
+  box-shadow:7px 9px 0 rgba(10,15,22,.14);transform:rotate(-1.2deg);
+}
+.tagcard:nth-child(2n){transform:rotate(1.4deg)}
+.tagcard:nth-child(3n){transform:rotate(-.6deg)}
+.tagcard .tc-top{display:flex;align-items:center;gap:13px}
+.tagcard .tc-mug{width:44px;height:39px;flex:none;object-fit:contain;display:block}
+.tagcard .tc-name{
+  font-weight:800;font-size:29px;line-height:1;color:var(--brand);
+  letter-spacing:.005em;transform:rotate(-2deg);display:inline-block;
+}
+.tagcard .tc-role{font-weight:700;font-size:14.5px;color:var(--ink);margin-top:10px;transform:rotate(-.5deg)}
+.tagcard .tc-note{font-weight:600;font-size:11.5px;color:var(--muted-l);margin-top:4px}
+.crew-fig{margin:46px auto 0;max-width:860px}
+.crew-fig .frame{background:var(--white);border:1px solid var(--line-l);padding:12px;box-shadow:10px 12px 0 rgba(10,15,22,.07)}
+.crew-fig img{display:block;width:100%;height:auto}
+.crew-fig figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-l);padding:11px 4px 2px;display:flex;justify-content:space-between}
+.crew-fig figcaption b{color:var(--ice-hot);font-weight:500}
+
+/* ---------- footer ---------- */
+footer{padding:30px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-l)}
+footer .tail{color:var(--ice-hot)}
+
+/* ---------- sponsor (SendCutSend — brand-compliant, featured) ---------- */
+.sponsor{padding:64px 0 0}
+.sponsor .eyebrow{color:var(--muted-l)}
+.sponsor h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,42px);text-transform:uppercase;margin:12px 0 10px}
+.sponsor h2 .accent{color:var(--brand)}
+.sponsor .lead{color:var(--muted-l);max-width:720px;margin-bottom:30px;font-size:15px}
+.sponsor .lead strong{color:var(--ink-soft)}
+/* featured card */
+.scs-card{
+  background:var(--white);border:1px solid var(--line-l);border-top:3px solid #cb1217;
+  padding:38px 40px 32px;position:relative;
+}
+.scs-top{display:grid;grid-template-columns:1.05fr 1fr;gap:38px;align-items:center}
+.scs-logo{height:70px;width:auto;display:block;margin-bottom:18px}
+.scs-card .scs-desc{font-size:14.5px;color:var(--ink-soft);line-height:1.7}
+.scs-card .scs-desc strong{color:var(--ink)}
+.scs-stats{display:grid;grid-template-columns:1fr 1.5fr;gap:0}
+.scs-stat{padding:4px 0}
+.scs-stat .n{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--ink);display:block}
+.scs-stat .n.red{color:#cb1217}
+.scs-stat .l,.scs-thanks .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-l);display:block;margin-top:9px;line-height:1.7}
+.scs-thanks{border-left:1px solid var(--line-l);padding:4px 0 4px 26px}
+.scs-thanks .t{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,42px);line-height:1.05;color:var(--ink);display:block}
+.scs-parts{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;padding-top:22px;border-top:1px dashed var(--line-l)}
+.scs-parts .tag{border-color:var(--line-l);background:var(--paper)}
+.scs-parts .tag.hot{border-color:#cb1217;color:#cb1217;background:rgba(203,18,23,.05)}
+/* dark CTA band — white logo variant per SCS brand rules (white logo on dark bg) */
+.scs-cta{background:var(--ink);color:#d7e2ef;margin-top:30px;padding:54px 0 58px;position:relative;overflow:hidden}
+.scs-cta::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(168,205,236,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(168,205,236,.06) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(120% 150% at 85% 50%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(120% 150% at 85% 50%,#000 0%,transparent 72%);
+}
+.scs-cta .wrap{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:center}
+.scs-cta .ct-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);margin-bottom:14px}
+.scs-cta h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,34px);text-transform:uppercase;line-height:1.15;color:#fff}
+.scs-cta h3 .accent{color:var(--ice)}
+.scs-cta p{font-size:14.5px;color:#a9bdd4;margin-top:12px;max-width:460px}
+.scs-contact{text-align:left}
+.scs-mail{
+  display:inline-block;font-family:var(--display);font-weight:700;font-size:clamp(20px,2.6vw,30px);
+  color:#fff;text-decoration:none;letter-spacing:.01em;
+  border:1px solid rgba(168,205,236,.35);padding:14px 22px;position:relative;transition:border-color .3s ease,background .3s ease;
+}
+.scs-mail::after{content:"↗";margin-left:10px;color:var(--ice);font-size:.8em}
+.scs-mail:hover{border-color:var(--ice);background:rgba(46,127,194,.14)}
+.scs-contact .sub{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7d93ab;margin-top:14px}
+.scs-cta .scs-logo{height:44px;width:auto;position:absolute;top:30px;right:40px;opacity:.9}
+.scs-cta .scs-note{
+  position:relative;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:#7d93ab;margin-top:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.scs-cta .scs-note a{color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(168,205,236,.35)}
+.scs-cta .scs-note a:hover{border-bottom-color:var(--ice)}
+
+/* ---------- phase roadmap (ME 190 / ME 191) ---------- */
+.phase{padding:56px 0 64px}
+.phase .eyebrow{color:var(--muted-l)}
+.phase h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin:12px 0 30px}
+.phase h2 .accent{color:var(--brand)}
+.rail{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.rail::before{
+  content:"";position:absolute;left:22px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--ice-hot) 0%, var(--ice-hot) 55%, var(--line-l) 55%, var(--line-l) 100%);
+}
+.phase-card{
+  position:relative;padding:22px 22px 22px 62px;background:var(--white);
+  border:1px solid var(--line-l);
+}
+.phase-card .dot{
+  position:absolute;left:14px;top:24px;width:18px;height:18px;border-radius:50%;
+  background:var(--ice-hot);box-shadow:0 0 0 5px rgba(46,127,194,.15);
+}
+.phase-card.next{border-color:var(--crema);background:linear-gradient(180deg,#fff, #fdf8f1)}
+.phase-card.next .dot{background:var(--crema);box-shadow:0 0 0 5px rgba(200,135,60,.18);animation:blip 1.6s infinite}
+.phase-card .ph-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-l)}
+.phase-card .ph-k b{color:var(--ice-hot);font-weight:500}
+.phase-card.next .ph-k b{color:var(--crema)}
+.phase-card h3{font-family:var(--display);font-weight:700;font-size:23px;text-transform:uppercase;margin:7px 0 8px;letter-spacing:.02em}
+.phase-card p{font-size:13.5px;color:var(--muted-l)}
+.phase-card p strong{color:var(--ink-soft)}
+.phase-card ul{margin:12px 0 0;padding:0;list-style:none}
+.phase-card li{font-size:12.5px;color:var(--muted-l);padding:6px 0 6px 18px;position:relative;border-bottom:1px dashed var(--line-l)}
+.phase-card li:last-child{border-bottom:none}
+.phase-card li::before{content:"▸";position:absolute;left:2px;color:var(--ice-hot)}
+.phase-card.next li::before{color:var(--crema)}
+.phase-card li b{color:var(--ink-soft);font-weight:600}
+.phase-card .ph-status{
+  display:inline-block;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;padding:5px 10px;border:1px solid var(--line-l);color:var(--muted-l);
+}
+.phase-card.next .ph-status{border-color:var(--crema);color:var(--crema);background:rgba(200,135,60,.06)}
+
+/* ---------- animations: scroll reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+[data-reveal="left"]{transform:translateX(-32px)}
+[data-reveal="right"]{transform:translateX(32px)}
+[data-reveal].in{opacity:1;transform:none}
+/* stagger children */
+.stagger>*{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.stagger.in>*{opacity:1;transform:none}
+.stagger.in:not(.settled)>*:nth-child(1){transition-delay:.04s}
+.stagger.in:not(.settled)>*:nth-child(2){transition-delay:.11s}
+.stagger.in:not(.settled)>*:nth-child(3){transition-delay:.18s}
+.stagger.in:not(.settled)>*:nth-child(4){transition-delay:.25s}
+.stagger.in:not(.settled)>*:nth-child(5){transition-delay:.32s}
+.stagger.in:not(.settled)>*:nth-child(6){transition-delay:.39s}
+.stagger.in:not(.settled)>*:nth-child(7){transition-delay:.46s}
+.stagger.in:not(.settled)>*:nth-child(8){transition-delay:.53s}
+.stagger.in:not(.settled)>*:nth-child(9){transition-delay:.60s}
+/* hero entrance (first paint) */
+@keyframes hero-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .hero-grid>*{animation:hero-up .8s cubic-bezier(.2,.7,.3,1) both}
+.hero .hero-grid>*:nth-child(2){animation-delay:.15s}
+.hero .hero-meta .tag{animation:hero-up .6s cubic-bezier(.2,.7,.3,1) both}
+.hero .hero-meta .tag:nth-child(1){animation-delay:.35s}
+.hero .hero-meta .tag:nth-child(2){animation-delay:.42s}
+.hero .hero-meta .tag:nth-child(3){animation-delay:.49s}
+.hero .hero-meta .tag:nth-child(4){animation-delay:.56s}
+.hero .hero-meta .tag:nth-child(5){animation-delay:.63s}
+/* gauge: bars sweep in when section enters */
+.hud .gauge i{transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.hud .in .gauge i{transform:scaleY(1)}
+.hud .in .gauge i:nth-child(1){transition-delay:.05s}.hud .in .gauge i:nth-child(2){transition-delay:.1s}
+.hud .in .gauge i:nth-child(3){transition-delay:.15s}.hud .in .gauge i:nth-child(4){transition-delay:.2s}
+.hud .in .gauge i:nth-child(5){transition-delay:.25s}.hud .in .gauge i:nth-child(6){transition-delay:.3s}
+.hud .in .gauge i:nth-child(7){transition-delay:.35s}.hud .in .gauge i:nth-child(8){transition-delay:.4s}
+.hud .in .gauge i:nth-child(9){transition-delay:.45s}
+/* stat bars: fill in sequence */
+.stat .bar i{transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.stat.in .bar i{transform:scaleX(1)}
+.stat.in .bar i:nth-child(1){transition-delay:.10s}.stat.in .bar i:nth-child(2){transition-delay:.16s}
+.stat.in .bar i:nth-child(3){transition-delay:.22s}.stat.in .bar i:nth-child(4){transition-delay:.28s}
+.stat.in .bar i:nth-child(5){transition-delay:.34s}.stat.in .bar i:nth-child(6){transition-delay:.40s}
+.stat.in .bar i:nth-child(7){transition-delay:.46s}.stat.in .bar i:nth-child(8){transition-delay:.52s}
+.stat.in .bar i:nth-child(9){transition-delay:.58s}
+/* hover micro-interactions */
+.stat,.step,.g-item,.tagcard,.scs-card{transition-property:opacity,transform,box-shadow,border-color}
+.stat{transition-duration:.35s}.step{transition-duration:.35s}
+.g-item{transition-duration:.35s}.tagcard{transition-duration:.3s}
+.scs-card{transition-duration:.35s}
+.stat:hover{transform:translateY(-4px);box-shadow:8px 10px 0 rgba(10,15,22,.08);border-color:var(--ice-hot)}
+.step:hover{transform:translateY(-5px);box-shadow:10px 12px 0 rgba(10,15,22,.07);border-color:var(--ice-hot)}
+.g-item:hover{transform:translateY(-4px);box-shadow:9px 11px 0 rgba(10,15,22,.07)}
+.g-item:hover img{transform:scale(1.025)}
+.g-item img{transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.tagcard:hover{transform:rotate(0deg) translateY(-5px) scale(1.015);box-shadow:10px 14px 0 rgba(10,15,22,.16);border-color:var(--brand)}
+.hero-fig .frame{transition:transform .4s cubic-bezier(.2,.7,.3,1),box-shadow .4s ease}
+.hero-fig:hover .frame{transform:translate(-3px,-3px);box-shadow:14px 16px 0 rgba(10,15,22,.1)}
+.panel{transition:transform .4s cubic-bezier(.2,.7,.3,1),border-color .3s ease}
+.panel:hover{transform:translateY(-3px);border-color:#31465f}
+.topbar .brand{cursor:default}
+.topbar{transition:box-shadow .3s ease,background .3s ease}
+.topbar.scrolled{box-shadow:0 8px 24px rgba(10,15,22,.10);background:rgba(255,255,255,.92)}
+footer .tail{transition:color .3s ease}
+footer .tail:hover{color:var(--crema)}
+/* reduced motion: kill everything, keep content visible */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  [data-reveal],.stagger>*,.hero .hero-grid>*,.hero .hero-meta .tag{opacity:1 !important;transform:none !important}
+  .hud .gauge i,.stat .bar i{transform:none !important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-fig{order:-1;max-width:520px}
+  .hero .ghost{font-size:110px}
+  .hud-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:14px}
+  .rail{grid-template-columns:1fr}
+  .rail::before{display:none}
+  .phase-card{padding-left:22px}
+  .phase-card .dot{display:none}
+  .scs-top{grid-template-columns:1fr;gap:26px}
+  .scs-cta .wrap{grid-template-columns:1fr;gap:30px}
+  .scs-cta .scs-logo{display:none}
+}
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero .ghost{display:none}
+  .spec{grid-template-columns:130px 1fr;gap:10px}
+  .stat .v{font-size:32px;white-space:nowrap}
+  .stat .v small{font-size:14px}
+  .stat{padding:15px 14px 13px}
+  .g-grid{grid-template-columns:1fr}
+  .g-item img{height:200px}
+  .tags{gap:20px 16px}
+  .tagcard{min-width:0;flex:1 1 220px;padding:18px 20px}
+  .tagcard .tc-name{font-size:26px}
+  .topbar .wrap{height:auto;padding-top:8px;padding-bottom:8px}
+  .brand{font-size:14px;gap:7px;white-space:nowrap}
+  .brand-mug{width:22px;height:20px}
+  .status{font-size:9px;letter-spacing:.12em}
+  .status .exfil{display:none}
+  .tp-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .eyebrow-dept{display:none}
+  .hero{padding-top:44px}
+  .hero h1{font-size:clamp(34px,10vw,44px)}
+  .hud{padding:48px 0 54px}
+  .g-item img{height:180px}
+  .scs-stats{grid-template-columns:1fr}
+  .scs-stat{border-top:1px dashed var(--line-l);padding:14px 0 0;margin-top:14px}
+  .scs-stat:first-child{border-top:none;margin-top:0;padding-top:0}
+  .scs-thanks{border-left:none;padding:14px 0 0;margin-top:14px}
+  .scs-cta{padding:44px 0 48px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><img class="brand-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo"> SIP HAPPENS<span class="b-sep">//</span>ME190</div>
+    <div class="status"><span class="live-dot"></span>GROUP 1 · ME 190 · SPRING 2026</div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="ghost">9 BAR</div>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="live-dot"></span>CSU SACRAMENTO <span class="sep">//</span> <span class="eyebrow-dept">DEPT. OF MECHANICAL ENGINEERING</span></div>
+        <h1 class="glitch" data-text="SIP HAPPENS">SIP HAPPENS</h1>
+        <div class="h2">HYBRID HAND-ACTUATED <span class="i">ESPRESSO MACHINE</span></div>
+        <p class="sub">A lever-driven espresso machine that turns <strong>~10&nbsp;lbf of hand force into ~500&nbsp;lbf at the piston</strong> through a 120:1 worm-and-linkage drive — pulling industry-standard <strong>9&nbsp;bar</strong> double shots through a 58&nbsp;mm portafilter, with a coil-fired water path heated to 190–205°F. Designed, machined, printed, assembled, and documented by <strong>Team Sip Happens</strong>.</p>
+        <div class="hero-meta">
+          <span class="tag hot">ME 190 · SENIOR CAPSTONE</span>
+          <span class="tag">58 MM PORTAFILTER</span>
+          <span class="tag">304/316 STAINLESS</span>
+          <span class="tag crema">2 OZ · ±10% · 25–30 S</span>
+          <span class="tag">450 ML RESERVOIR</span>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <div class="frame brk">
+          <img src="assets/photos/hero.jpg" alt="The Sip Happens hand-actuated espresso machine on the build bench">
+          <figcaption><b>FIG.01</b><span>FULL ASSEMBLY · BENCH</span></figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section>
+  <div class="wrap">
+    <div class="stats stagger" data-stagger>
+      <div class="stat brk">
+        <div class="v">9<small> BAR</small></div>
+        <div class="l">Extraction Pressure</div>
+        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div>
+      </div>
+      <div class="stat">
+        <div class="v">120<small> : 1</small></div>
+        <div class="l">Mechanical Advantage</div>
+        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div>
+      </div>
+      <div class="stat crema">
+        <div class="v">25–30<small> SEC</small></div>
+        <div class="l">Shot Time · 2 OZ ±10%</div>
+        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div>
+      </div>
+      <div class="stat">
+        <div class="v">~10<small> LBF</small></div>
+        <div class="l">User Actuation Force</div>
+        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DARK HUD: THE MACHINE ============ -->
+<section class="hud" id="machine">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><span class="live-dot"></span>SYSTEM READOUT <span class="sep">//</span> BUILD 01</div>
+    <h2 data-reveal>HAND POWER. <span class="accent">INDUSTRY PRESSURE.</span></h2>
+    <div class="hud-grid">
+      <div class="panel brk" data-reveal="left">
+        <div class="p-head"><b>FIG.02 — LINKAGE + PISTON SUBASSEMBLY</b><span>LIVE</span></div>
+        <img src="assets/photos/linkage.jpg" alt="Worm gear, linkage arms and piston subassembly on the test stand">
+        <div class="fig-cap">CRANK → WORM GEAR → LINKAGE → PISTON · <b>30:1 + 3:1 + 4:1</b></div>
+        <div class="specs">
+          <div class="spec"><div class="k">Frame</div><div class="val"><span class="i">304 SS</span> · 1/8 IN · LASER CUT + TIG/LASER WELD</div></div>
+          <div class="spec"><div class="k">Brew Chamber</div><div class="val"><span class="i">316 SS</span> · THIN-WALL PV · AIR RELIEF VALVE</div></div>
+          <div class="spec"><div class="k">Drive</div><div class="val">STEEL WORM GEAR · <span class="i">30:1</span> REDUCTION</div></div>
+          <div class="spec"><div class="k">Mount</div><div class="val">OVER-CENTER CLAMP · <span class="c">RAPID DISASSEMBLY</span></div></div>
+          <div class="spec"><div class="k">Seal</div><div class="val">43×5 MM O-RING · <span class="i">2.3% STRETCH</span></div></div>
+          <div class="spec"><div class="k">Footprint</div><div class="val">12 × 9 × 15 IN · <span class="c">~14 LB DRY</span></div></div>
+          <div class="spec"><div class="k">Power</div><div class="val">120V/10A · 754W COIL · 24V DC + 5V LOGIC</div></div>
+        </div>
+      </div>
+      <div class="panel" data-reveal="right">
+        <div class="p-head"><b>EXTRACTION PRESSURE</b><span>TARGET 9.0</span></div>
+        <div class="gauge">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on peak"></i><i></i>
+        </div>
+        <div class="readout">
+          <div class="big">9.0<small> BAR</small></div>
+          <div class="unit">≈ 130 PSI</div>
+        </div>
+        <div class="scale"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span></div>
+        <div class="cup-zone">
+          <svg width="120" height="110" viewBox="0 0 120 110" aria-hidden="true">
+            <path class="steam s1" d="M45 26 C 42 18, 48 14, 45 6"/>
+            <path class="steam s2" d="M60 24 C 57 15, 63 11, 60 2"/>
+            <path class="steam s3" d="M75 26 C 72 18, 78 14, 75 6"/>
+            <path class="cup" d="M30 38 C 48 33, 72 33, 90 38 L 86 84 C 85 92, 78 96, 60 96 C 42 96, 35 92, 34 84 Z"/>
+            <path class="cup" d="M90 44 C 106 43, 106 66, 88 68"/>
+            <path class="crema-arc" d="M36 40 C 50 36, 70 36, 84 40"/>
+          </svg>
+          <div class="cup-cap">DOUBLE SHOT · <b>60 ML</b> · 14–18 G DOSE</div>
+        </div>
+        <div class="specs">
+          <div class="spec"><div class="k">Brew Temp</div><div class="val"><span class="c">96°C / 205°F</span></div></div>
+          <div class="spec"><div class="k">Reservoir</div><div class="val">450 ML · <span class="i">~10 SHOTS</span></div></div>
+          <div class="spec"><div class="k">Pump</div><div class="val">PERISTALTIC + NEMA STEPPER</div></div>
+          <div class="spec"><div class="k">Piston Force</div><div class="val">~<span class="i">500 LBF</span> AT 9 BAR</div></div>
+          <div class="spec"><div class="k">Budget</div><div class="val">$1,335.81 · <span class="c">ALL PARTS SOURCED</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel testplan" data-reveal>
+      <div class="p-head"><b>TEST PLAN</b><span>WEEKS 6 → 16</span></div>
+      <div class="tp-grid">
+        <div class="tp"><span class="w">W06</span><span class="t">Static leak integrity of chamber, O-rings, fittings, gauge + valve ports</span></div>
+        <div class="tp"><span class="w">W07</span><span class="t">Low-pressure seal performance — no major pressure loss</span></div>
+        <div class="tp"><span class="w">W08</span><span class="t">Linkage motion under light load — no binding or deformation</span></div>
+        <div class="tp"><span class="w">W09</span><span class="t">Lever actuation force ≈ <b>10 lbf</b> under operating resistance</span></div>
+        <div class="tp"><span class="w">W10</span><span class="t">Pump flow rate — 450 mL supports ~10 single-shot cycles</span></div>
+        <div class="tp"><span class="w">W11</span><span class="t">Heating coil outlet temp within <b>190–205°F</b></span></div>
+        <div class="tp"><span class="w">W12</span><span class="t">Heating repeatability over repeated cycles</span></div>
+        <div class="tp"><span class="w">W13</span><span class="t">Pressure generation — chamber reaches <b>9 bar</b></span></div>
+        <div class="tp hot"><span class="w">W14–16</span><span class="t">Full extraction validation — <b>2 oz ±10% in 25–30 s</b>, repeated, all specs simultaneously</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><span class="live-dot"></span>SHOT SEQUENCE <span class="sep">//</span> 3 STAGES</div>
+    <h2 data-reveal>FROM TANK TO <span class="accent">CREMA</span></h2>
+    <div class="steps stagger" data-stagger>
+      <div class="step brk">
+        <div class="n"><b>01</b> / PUMP</div>
+        <h3>RESERVOIR <span class="i">→ COIL</span></h3>
+        <p>Water is drawn from the <strong>450 mL reservoir</strong> by a peristaltic pump with NEMA stepper metering, then pushed through the inline heating coil. A push-button start gives each shot a <strong>repeatable volume</strong>.</p>
+        <div class="foot">450 ML · ~10 SHOTS + WASTE</div>
+      </div>
+      <div class="step">
+        <div class="n"><b>02</b> / HEAT</div>
+        <h3>COIL <span class="i">→ 205°F</span></h3>
+        <p>A resistance wire wrapped around copper tube delivers <strong>754 W</strong> of inline heat, bringing the water to <strong>96°C / 205°F</strong> before it enters the brew chamber — inside the 190–205°F spec band. Turbulent flow (Re &gt; 4000) keeps heating even.</p>
+        <div class="foot">754 W · RE &gt; 4000 TURBULENT</div>
+      </div>
+      <div class="step">
+        <div class="n"><b>03</b> / PULL</div>
+        <h3>CRANK <span class="i">→ 9 BAR</span></h3>
+        <p>The user turns the handle: <strong>30:1 worm + 3:1 + 4:1 levers</strong> multiply ~10 lbf into ~500 lbf at the piston. The piston compresses the 316 SS chamber to <strong>9 bar</strong>, forcing 60 mL through a 58 mm puck in <strong>25–30 seconds</strong>.</p>
+        <div class="foot">120:1 MA · 60 ML ±10%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><span class="live-dot"></span>BUILD EVIDENCE <span class="sep">//</span> BENCH + CAD</div>
+    <h2 data-reveal>FROM BENCH TO <span class="accent">BREW</span></h2>
+    <div class="g-grid stagger" data-stagger>
+      <figure class="g-item">
+        <img src="assets/photos/parts.jpg" alt="Full parts layover — frame, chamber, linkage, worm gear, fittings">
+        <figcaption><b>FIG.03</b><span>PARTS LAYOVER · PRE-ASSEMBLY</span></figcaption>
+      </figure>
+      <figure class="g-item">
+        <img src="assets/photos/clamp.jpg" alt="Over-center clamp and 3D-printed piston components">
+        <figcaption><b>FIG.04</b><span>OVER-CENTER CLAMP · PRINTED PISTON</span></figcaption>
+      </figure>
+      <figure class="g-item drawing">
+        <img src="assets/photos/drawing-assembly-1.png" alt="Isometric full assembly engineering drawing">
+        <figcaption><b>FIG.05</b><span>CAD · FULL ASSEMBLY ISO</span></figcaption>
+      </figure>
+      <figure class="g-item drawing">
+        <img src="assets/photos/drawing-exploded-1.png" alt="Exploded view engineering drawing of the brew assembly">
+        <figcaption><b>FIG.06</b><span>CAD · BREW ASSEMBLY EXPLODED</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="team">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><span class="live-dot"></span>GROUP 1 · SIP HAPPENS <span class="sep">//</span> 5 ENGINEERS</div>
+    <h2 data-reveal>THE <span class="accent">CREW</span></h2>
+    <p class="lead" data-reveal>Every subsystem has an owner. Each engineer carried one domain end-to-end — from <strong>fundamentals to final analysis</strong> — in the ME 190 senior design report.</p>
+    <div class="tags stagger" data-stagger>
+      <div class="tagcard">
+        <div class="tc-top">
+          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
+          <span class="tc-name">Josua</span>
+        </div>
+        <div class="tc-role">HEATING COIL</div>
+        <div class="tc-note">Josua Albertsson · thermal design, wire sizing</div>
+      </div>
+      <div class="tagcard">
+        <div class="tc-top">
+          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
+          <span class="tc-name">Westley</span>
+        </div>
+        <div class="tc-role">LINKAGE + FRAME</div>
+        <div class="tc-note">Westley Baird · torsion, buckling, laser cut</div>
+      </div>
+      <div class="tagcard">
+        <div class="tc-top">
+          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
+          <span class="tc-name">Gabriel</span>
+        </div>
+        <div class="tc-role">BREW CHAMBER</div>
+        <div class="tc-note">Gabriel Camacho · thin-wall pressure vessel</div>
+      </div>
+      <div class="tagcard">
+        <div class="tc-top">
+          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
+          <span class="tc-name">Joseph</span>
+        </div>
+        <div class="tc-role">ELECTRICAL</div>
+        <div class="tc-note">Joseph Dwyer · 120V/24V systems, pump + logic</div>
+      </div>
+      <div class="tagcard">
+        <div class="tc-top">
+          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
+          <span class="tc-name">Alexis</span>
+        </div>
+        <div class="tc-role">SEALS + BUCKLING</div>
+        <div class="tc-note">Alexis Phipps · O-ring sizing, piston linkage</div>
+      </div>
+    </div>
+    <figure class="crew-fig" data-reveal>
+      <div class="frame brk">
+        <img src="assets/photos/crew.jpg" alt="Team Sip Happens — the full Group 1 crew on poster day">
+        <figcaption><b>FIG.07</b><span>POSTER DAY · SPRING 2026</span></figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PHASE ROADMAP: ME 190 → ME 191 ============ -->
+<section class="phase" id="phase">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><span class="live-dot"></span>CAPSTONE ROADMAP <span class="sep">//</span> TWO SEMESTERS</div>
+    <h2 data-reveal>ME 190 <span class="accent">→ ME 191</span></h2>
+    <div class="rail">
+      <div class="phase-card" data-reveal="left">
+        <span class="dot"></span>
+        <div class="ph-k"><b>PHASE 01</b> · SPRING 2026 · COMPLETE</div>
+        <h3>ME 190 — DESIGN</h3>
+        <p>Concept through validated prototype. Every subsystem sized, drawn, built, and tested to spec on the bench.</p>
+        <ul>
+          <li><b>Full design package</b> — 30+ drawings, BOM, electrical schematic</li>
+          <li><b>Bench validation</b> — 11-week test plan W06 → W16 executed</li>
+          <li><b>Target achieved</b> — 9 bar · 2 oz ±10% · 25–30 s extraction</li>
+          <li><b>Documented</b> — ME 190 final report + poster presented</li>
+        </ul>
+        <span class="ph-status">✓ COMPLETE</span>
+      </div>
+      <div class="phase-card next" data-reveal="right">
+        <span class="dot"></span>
+        <div class="ph-k"><b>PHASE 02</b> · FALL 2026 · IN PROGRESS</div>
+        <h3>ME 191 — MANUFACTURE + DEMONSTRATION</h3>
+        <p>From bench prototype to production build: repeatable manufacturing of the machine, followed by a public demonstration of full espresso operation.</p>
+        <ul>
+          <li><b>Production parts</b> — laser-cut + CNC fabricated by sponsor <b>SendCutSend</b></li>
+          <li><b>Live prototype</b> — instrumented build pulling real shots with <b>data collection</b></li>
+          <li><b>Demonstration</b> — public pull of industry-spec double shots</li>
+          <li><b>Documentation</b> — ME 191 manufacturing + data report</li>
+        </ul>
+        <span class="ph-status">▶ NEXT PHASE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPONSOR: SENDCUTSEND (featured) ============ -->
+<section class="sponsor" id="sponsor">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><span class="live-dot"></span>MANUFACTURING SPONSOR <span class="sep">//</span> SOLE SPONSOR TO DATE</div>
+    <h2 data-reveal>POWERED BY <span class="accent">SPONSORSHIP</span></h2>
+    <p class="lead" data-reveal>SendCutSend is the <strong>first company to back Sip Happens</strong> — and the sole manufacturing sponsor on the build. Their $750 grant covers the laser-cutting, CNC machining, bending, and finishing of our production parts, plus a full box of team merch to send us into the fall ready to demo. They're the first name on this page. <strong>The next one could be yours.</strong></p>
+    <div class="scs-card" data-reveal>
+      <div class="scs-top">
+        <div>
+          <img class="scs-logo" src="assets/brand/scs-horiz.svg" alt="Powered by SendCutSend — horizontal logo">
+          <p class="scs-desc">From the 1/8 in 304 stainless frame plates laser-cut for the ME 190 prototype to the ME 191 production run, SendCutSend has machined our sheet-metal subsystem to industry spec. Their precision, small-batch flexibility, and fast lead times are what let a student team build like a shop floor.</p>
+        </div>
+        <div class="scs-stats">
+          <div class="scs-stat">
+            <span class="n red">$750</span>
+            <span class="l">Manufacturing grant toward production parts</span>
+          </div>
+          <div class="scs-thanks">
+            <span class="t">THANK YOU</span>
+            <span class="l">For your support</span>
+          </div>
+        </div>
+      </div>
+      <div class="scs-parts">
+        <span class="tag hot">LASER CUTTING · 304 SS</span>
+        <span class="tag">CNC MACHINING</span>
+        <span class="tag">BENDING + FORMING</span>
+        <span class="tag">HARDWARE INSERTION</span>
+        <span class="tag">TUMBLING + DEBURRING</span>
+      </div>
+    </div>
+  </div>
+  <div class="scs-cta" data-reveal>
+    <img class="scs-logo" src="assets/brand/scs-horiz-white.svg" alt="Powered by SendCutSend — white logo">
+    <div class="wrap">
+      <div>
+        <div class="ct-k">// SPONSOR THE BUILD</div>
+        <h3>YOUR NAME <span class="accent">BELONGS HERE</span></h3>
+        <p>SendCutSend is the first name on this page — and right now, the only one. The ME 191 production run, the instrumented data-collection prototype, and the public demonstration are still ahead of us. The next sponsor gets a featured block on this site, recognition at the demo, and a team that will pull an industry-spec double shot in front of you to prove the machine works.</p>
+        <div class="scs-note">
+          <span>SIP HAPPENS · GROUP 1 · ME 190/191 · CSU SACRAMENTO</span>
+          <a href="https://sendcutsend.com/brand-assets/" target="_blank" rel="noopener">SENDCUTSEND BRAND ASSETS ↗</a>
+        </div>
+      </div>
+      <div class="scs-contact">
+        <a class="scs-mail" href="mailto:jdwyer@csus.edu">jdwyer@csus.edu</a>
+        <div class="sub">CONTACT POINT · SPONSORSHIP INQUIRIES</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div>SIP HAPPENS // ME190 · CSU SACRAMENTO</div>
+    <div class="tail">PULLED AT 9 BAR · SPRING 2026</div>
+  </div>
+</footer>
+
+<!-- ============ ANIMATIONS ============ -->
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // topbar shadow on scroll
+  var bar = document.querySelector('.topbar');
+  function onScroll(){ if(bar) bar.classList.toggle('scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    // reveal everything immediately, no motion
+    document.querySelectorAll('[data-reveal],.stagger,.hud,.stat').forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.15, rootMargin: '0px 0px -6% 0px'});
+
+  document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
+
+  // stagger groups: children fade in, then settle (kills transition-delay so hover stays snappy)
+  document.querySelectorAll('.stagger').forEach(function(group){
+    var gio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        group.classList.add('in');
+        // max child delay ≈ .6s + .6s transition; settle after
+        setTimeout(function(){ group.classList.add('settled'); }, 1500);
+        gio.unobserve(group);
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+    gio.observe(group);
+  });
+
+  // HUD gauge sweep + stat bar fill
+  ['.hud', '.stat'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el){
+      var bio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting){ el.classList.add('in'); bio.unobserve(el); } });
+      }, {threshold: 0.25});
+      bio.observe(el);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

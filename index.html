@@ -265,7 +265,14 @@ body::after{
 .g-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .g-item{background:var(--white);border:1px solid var(--line-l);padding:12px}
 .g-item img{display:block;width:100%;height:240px;object-fit:cover}
+.g-item.g-video{position:relative}
+.g-item.g-video video{display:block;width:100%;height:240px;object-fit:cover;background:#0a0f16}
+.g-item.g-wide.g-video video{height:320px;object-fit:cover;object-position:center}
+.g-video .v-badge{position:absolute;top:22px;left:22px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--ice-hot);background:rgba(10,15,22,.72);border:1px solid var(--line-d);padding:4px 9px;z-index:2}
 .g-item.drawing img{object-fit:contain;background:#fff;border:1px solid var(--line-l);padding:8px}
+.g-item.g-wide{grid-column:1/-1}
+.g-item.g-wide img{height:320px;object-fit:cover;object-position:center}
+@media (max-width:640px){.g-item.g-wide img{height:200px}.g-item.g-wide.g-video video{height:200px}}
 .g-item figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-l);padding:11px 4px 2px;display:flex;justify-content:space-between}
 .g-item figcaption b{color:var(--ice-hot);font-weight:500}
 
@@ -300,6 +307,14 @@ body::after{
 }
 .tagcard .tc-role{font-weight:700;font-size:14.5px;color:var(--ink);margin-top:10px;transform:rotate(-.5deg)}
 .tagcard .tc-note{font-weight:600;font-size:11.5px;color:var(--muted-l);margin-top:4px}
+.tagcard .tc-contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-l)}
+.tagcard .tc-contact a{
+  font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brand);text-decoration:none;border:1px solid var(--brand);border-radius:6px;
+  padding:5px 9px;transition:background .15s ease,color .15s ease;
+}
+.tagcard .tc-contact a:hover{background:var(--brand);color:#fff}
+.tagcard .tc-contact .tc-none{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-l);opacity:.55;border:1px dashed var(--line-l);border-radius:6px;padding:5px 9px}
 .crew-fig{margin:46px auto 0;max-width:860px}
 .crew-fig .frame{background:var(--white);border:1px solid var(--line-l);padding:12px;box-shadow:10px 12px 0 rgba(10,15,22,.07)}
 .crew-fig img{display:block;width:100%;height:auto}
@@ -501,6 +516,7 @@ footer .tail:hover{color:var(--crema)}
   .stat{padding:15px 14px 13px}
   .g-grid{grid-template-columns:1fr}
   .g-item img{height:200px}
+  .g-item.g-video video{height:200px}
   .tags{gap:20px 16px}
   .tagcard{min-width:0;flex:1 1 220px;padding:18px 20px}
   .tagcard .tc-name{font-size:26px}
@@ -555,8 +571,8 @@ footer .tail:hover{color:var(--crema)}
       </div>
       <figure class="hero-fig">
         <div class="frame brk">
-          <img src="assets/photos/hero.jpg" alt="The Sip Happens hand-actuated espresso machine on the build bench">
-          <figcaption><b>FIG.01</b><span>FULL ASSEMBLY · BENCH</span></figcaption>
+          <img src="assets/renders/f360-r6-hero.jpg" alt="Raytraced Fusion 360 render of the Sip Happens espresso machine — rear three-quarter view showing the worm gear, linkage arms and actuation handle">
+          <figcaption><b>FIG.01</b><span>RENDERED CAD · FUSION 360</span></figcaption>
         </div>
       </figure>
     </div>
@@ -598,8 +614,8 @@ footer .tail:hover{color:var(--crema)}
     <h2 data-reveal>HAND POWER. <span class="accent">INDUSTRY PRESSURE.</span></h2>
     <div class="hud-grid">
       <div class="panel brk" data-reveal="left">
-        <div class="p-head"><b>FIG.02 — LINKAGE + PISTON SUBASSEMBLY</b><span>LIVE</span></div>
-        <img src="assets/photos/linkage.jpg" alt="Worm gear, linkage arms and piston subassembly on the test stand">
+        <div class="p-head"><b>FIG.02 — LINKAGE + PISTON SUBASSEMBLY</b><span>RENDERED</span></div>
+        <img src="assets/renders/f360-r3-fig02.jpg" alt="Rendered CAD view of the Sip Happens espresso machine showing the actuation handle, linkage arms, worm gear and piston">
         <div class="fig-cap">CRANK → WORM GEAR → LINKAGE → PISTON · <b>30:1 + 3:1 + 4:1</b></div>
         <div class="specs">
           <div class="spec"><div class="k">Frame</div><div class="val"><span class="i">304 SS</span> · 1/8 IN · LASER CUT + TIG/LASER WELD</div></div>
@@ -700,13 +716,23 @@ footer .tail:hover{color:var(--crema)}
         <img src="assets/photos/clamp.jpg" alt="Over-center clamp and 3D-printed piston components">
         <figcaption><b>FIG.04</b><span>OVER-CENTER CLAMP · PRINTED PISTON</span></figcaption>
       </figure>
-      <figure class="g-item drawing">
-        <img src="assets/photos/drawing-assembly-1.png" alt="Isometric full assembly engineering drawing">
-        <figcaption><b>FIG.05</b><span>CAD · FULL ASSEMBLY ISO</span></figcaption>
+      <figure class="g-item g-video">
+        <video src="assets/video/crank-demo.mp4" poster="assets/photos/crank-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Looping muted video of the prototype frame being hand-cranked — the handle drives the linkage and worm gear"></video>
+        <span class="v-badge">LOOP · MUTED</span>
+        <figcaption><b>FIG.05</b><span>ACTUATION DEMO · HANDLE CRANK</span></figcaption>
       </figure>
       <figure class="g-item drawing">
         <img src="assets/photos/drawing-exploded-1.png" alt="Exploded view engineering drawing of the brew assembly">
         <figcaption><b>FIG.06</b><span>CAD · BREW ASSEMBLY EXPLODED</span></figcaption>
+      </figure>
+      <figure class="g-item g-wide g-video">
+        <video src="assets/video/assembly-demo.mp4" poster="assets/photos/assembly-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Looping muted Fusion 360 animation of the full espresso machine assembly exploding apart and rebuilding"></video>
+        <span class="v-badge">CAD ANIMATION · LOOP · MUTED</span>
+        <figcaption><b>FIG.08</b><span>FUSION 360 · FULL ASSEMBLY EXPLODE → BUILD</span></figcaption>
+      </figure>
+      <figure class="g-item g-wide">
+        <img src="assets/renders/f360-r4.jpg" alt="Raytraced Fusion 360 render — top-down view of the full assembly over a grid floor">
+        <figcaption><b>FIG.09</b><span>RENDERED CAD · TOP-DOWN</span></figcaption>
       </figure>
     </div>
   </div>
@@ -726,6 +752,7 @@ footer .tail:hover{color:var(--crema)}
         </div>
         <div class="tc-role">HEATING COIL</div>
         <div class="tc-note">Josua Albertsson · thermal design, wire sizing</div>
+        <div class="tc-contact"><span class="tc-none">ADD LINK — TBC</span></div>
       </div>
       <div class="tagcard">
         <div class="tc-top">
@@ -734,6 +761,7 @@ footer .tail:hover{color:var(--crema)}
         </div>
         <div class="tc-role">LINKAGE + FRAME</div>
         <div class="tc-note">Westley Baird · torsion, buckling, laser cut</div>
+        <div class="tc-contact"><span class="tc-none">ADD LINK — TBC</span></div>
       </div>
       <div class="tagcard">
         <div class="tc-top">
@@ -742,6 +770,7 @@ footer .tail:hover{color:var(--crema)}
         </div>
         <div class="tc-role">BREW CHAMBER</div>
         <div class="tc-note">Gabriel Camacho · thin-wall pressure vessel</div>
+        <div class="tc-contact"><span class="tc-none">ADD LINK — TBC</span></div>
       </div>
       <div class="tagcard">
         <div class="tc-top">
@@ -750,6 +779,11 @@ footer .tail:hover{color:var(--crema)}
         </div>
         <div class="tc-role">ELECTRICAL</div>
         <div class="tc-note">Joseph Dwyer · 120V/24V systems, pump + logic</div>
+        <div class="tc-contact">
+          <a href="https://yonchers.github.io" target="_blank" rel="noopener">yonchers.github.io ↗</a>
+          <a href="https://yonchers.github.io/downloads/Joseph_Dwyer_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+          <a href="https://yonchers.github.io/downloads/Joseph_Dwyer_Engineering_Portfolio.pdf" target="_blank" rel="noopener">Portfolio Deck ↗</a>
+        </div>
       </div>
       <div class="tagcard">
         <div class="tc-top">
@@ -758,6 +792,7 @@ footer .tail:hover{color:var(--crema)}
         </div>
         <div class="tc-role">SEALS + BUCKLING</div>
         <div class="tc-note">Alexis Phipps · O-ring sizing, piston linkage</div>
+        <div class="tc-contact"><span class="tc-none">ADD LINK — TBC</span></div>
       </div>
     </div>
     <figure class="crew-fig" data-reveal>

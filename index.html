@@ -527,6 +527,37 @@ footer .tail:hover{color:var(--crema)}
   .status .exfil{display:none}
   .tp-grid{grid-template-columns:1fr}
 }
+/* ============ DOCUMENTATION ============ */
+.docs{background:#0b0b0d;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);padding:78px 0}
+.docs .eyebrow{margin-bottom:14px}
+.docs .p-head h2{margin-bottom:14px}
+.docs .lede{max-width:760px;color:var(--muted);font-size:17px;margin-bottom:32px}
+.docs-toggle{display:inline-flex;align-items:center;gap:14px;background:var(--amber);color:#121212;border:1px solid var(--amber);padding:16px 24px;cursor:pointer;font-family:var(--mono);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;border-radius:2px;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.docs-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,107,53,.28)}
+.docs-toggle:active{transform:translateY(0)}
+.docs-toggle .dt-ico{font-size:16px;line-height:1}
+.docs-toggle .dt-hint{font-family:var(--body);font-weight:400;text-transform:none;letter-spacing:0;color:rgba(18,18,18,.7);font-size:12px}
+.docs-toggle[aria-expanded="true"]{background:transparent;color:var(--amber);border-color:var(--amber)}
+.docs-toggle[aria-expanded="true"] .dt-hint{color:rgba(255,107,53,.7)}
+.docs-panel{display:none;margin-top:26px;border:1px dashed var(--line-d);background:#131316;padding:26px}
+.docs-panel.open{display:block;animation:docsIn .32s ease both}
+@keyframes docsIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.doc-card{position:relative;background:#18181b;border:1px solid var(--line-d);padding:24px;display:flex;flex-direction:column;transition:transform .14s ease,border-color .14s ease}
+.doc-card:hover{transform:translateY(-3px);border-color:rgba(255,107,53,.55)}
+.doc-card .dc-idx{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--amber);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.doc-card .dc-ico{font-size:22px}
+.doc-card h3{font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:.01em}
+.doc-card p{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:16px;flex:1}
+.doc-card .dc-meta{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.doc-card .dc-meta b{color:var(--ink);font-weight:600}
+.doc-card a.dl{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,107,53,.5);padding:9px 13px;border-radius:2px;transition:background .12s ease,color .12s ease}
+.doc-card a.dl:hover{background:var(--amber);color:#121212}
+.docs-grid .doc-card{border-left:3px solid rgba(255,107,53,.35)}
+@media (max-width:960px){
+ .docs{padding:54px 0}
+ .docs-grid{grid-template-columns:1fr;gap:14px}
+}
 @media (max-width:560px){
   .eyebrow-dept{display:none}
   .hero{padding-top:44px}
@@ -892,6 +923,51 @@ footer .tail:hover{color:var(--crema)}
   </div>
 </section>
 
+<!-- ============ DOCUMENTATION ============ -->
+<section class="docs" id="documentation">
+  <div class="wrap">
+    <div class="eyebrow"><span class="live-dot"></span>DELIVERABLES <span class="sep">//</span> ME 190 · SPRING 2026</div>
+    <div class="p-head">
+      <h2>DOCUMENTATION</h2>
+    </div>
+    <p class="lede">Every deliverable from the ME 190 design-build-test build is archived here. Open the dossier to pull the full final report with bill of materials, the engineering poster, and the final presentation deck.</p>
+
+    <button type="button" class="docs-toggle" id="docsToggle" aria-expanded="false" aria-controls="docsPanel">
+      <span class="dt-ico">&#128196;</span>
+      <span class="dt-label">OPEN THE DOSSIER</span>
+      <span class="dt-hint">final report + BOM · poster · presentation</span>
+    </button>
+
+    <div class="docs-panel" id="docsPanel" aria-hidden="true">
+      <div class="docs-grid">
+        <article class="doc-card" data-kind="report" data-reveal>
+          <div class="dc-idx"><span class="dc-ico">&#128196;</span> 01 // REPORT</div>
+          <h3>Final Report + BOM</h3>
+          <p>The full ME 190 design report — concept, calculations, instrumented data, and the complete bill of materials for the production build.</p>
+          <div class="dc-meta"><b>27 PAGES</b><span>PDF</span></div>
+          <a class="dl" href="downloads/ME190_Final_Report_With_BOM.pdf" download>Download PDF &#8595;</a>
+        </article>
+
+        <article class="doc-card" data-kind="poster" data-reveal>
+          <div class="dc-idx"><span class="dc-ico">&#128200;</span> 02 // POSTER</div>
+          <h3>Engineering Poster</h3>
+          <p>The condensed research poster — one page capturing the problem, the machine, the data, and the outcome for a wall read.</p>
+          <div class="dc-meta"><b>1 PAGE</b><span>PDF</span></div>
+          <a class="dl" href="downloads/ME190_Poster.pdf" download>Download PDF &#8595;</a>
+        </article>
+
+        <article class="doc-card" data-kind="pres" data-reveal>
+          <div class="dc-idx"><span class="dc-ico">&#128250;</span> 03 // DECK</div>
+          <h3>Final Presentation</h3>
+          <p>The closing deck presented to the department — 20 slides walking the design-build-test narrative end to end.</p>
+          <div class="dc-meta"><b>20 SLIDES</b><span>PDF</span></div>
+          <a class="dl" href="downloads/ME190_Final_Presentation.pdf" download>Download PDF &#8595;</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
@@ -946,6 +1022,34 @@ footer .tail:hover{color:var(--crema)}
       }, {threshold: 0.25});
       bio.observe(el);
     });
+  });
+})();
+</script>
+
+<script>
+// Documentation dossier toggle
+(function(){
+  var btn = document.getElementById('docsToggle');
+  var panel = document.getElementById('docsPanel');
+  if(!btn || !panel) return;
+  function setOpen(open){
+    if(open){
+      panel.classList.add('open');
+      panel.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true');
+      btn.querySelector('.dt-label').textContent = 'CLOSE THE DOSSIER';
+      // reveal cards immediately (hidden-panel IO can fire before they're visible)
+      panel.querySelectorAll('.doc-card').forEach(function(c){ c.classList.add('in'); });
+    } else {
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden','true');
+      btn.setAttribute('aria-expanded','false');
+      btn.querySelector('.dt-label').textContent = 'OPEN THE DOSSIER';
+      panel.querySelectorAll('.doc-card').forEach(function(c){ c.classList.remove('in'); });
+    }
+  }
+  btn.addEventListener('click', function(){
+    setOpen(!panel.classList.contains('open'));
   });
 })();
 </script>

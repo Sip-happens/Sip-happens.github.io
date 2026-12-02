@@ -245,14 +245,71 @@
     .brand img { width: 30px; height: 27px; object-fit: contain; }
 
     /* ME 190 x ME 191 Switcher */
+    .phase-switch-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
     .phase-switch {
       display: inline-flex;
       align-items: center;
       background: var(--bg-card);
-      border: 1px solid var(--border-light);
+      border: 1.5px solid var(--copper);
       border-radius: var(--radius);
       padding: 2px;
       gap: 2px;
+      box-shadow: 0 2px 10px rgba(14, 11, 9, 0.06);
+    }
+    .phase-hint {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      z-index: 150;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      max-width: min(300px, 82vw);
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      border: 1px solid var(--copper-bright);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+      box-shadow: 0 12px 28px rgba(14, 11, 9, 0.24);
+      animation: hintIn 0.35s var(--ease-out) both;
+    }
+    .phase-hint::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 24px;
+      width: 10px;
+      height: 10px;
+      background: var(--bg-espresso);
+      border-top: 1px solid var(--copper-bright);
+      border-left: 1px solid var(--copper-bright);
+      transform: rotate(45deg);
+    }
+    .phase-hint[hidden] { display: none; }
+    .phase-hint-close {
+      background: transparent;
+      border: none;
+      color: var(--copper-bright);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+    .phase-hint-close:hover { color: #FFFFFF; }
+    @keyframes hintIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
     .phase-btn {
       font-family: var(--font-mono);
@@ -923,10 +980,16 @@
           <img src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens coffee mug emblem" width="30" height="27">
           <span>Sip Happens</span>
         </a>
-        <div class="phase-switch" role="group" aria-label="Switch between ME 190 and ME 191">
-          <button type="button" class="phase-btn" data-phase-target="190" aria-pressed="false">ME 190</button>
-          <span class="phase-x" aria-hidden="true">×</span>
-          <button type="button" class="phase-btn" data-phase-target="191" aria-pressed="true">ME 191</button>
+        <div class="phase-switch-wrap">
+          <div class="phase-switch" role="group" aria-label="Switch between ME 190 and ME 191">
+            <button type="button" class="phase-btn" data-phase-target="190" aria-pressed="false" title="Switch to ME 190 (Spring 2026 Design)">ME 190</button>
+            <span class="phase-x" aria-hidden="true">×</span>
+            <button type="button" class="phase-btn" data-phase-target="191" aria-pressed="true" title="Switch to ME 191 (Fall 2026 Build)">ME 191</button>
+          </div>
+          <div class="phase-hint" id="phaseHint" role="status">
+            <span>Click to flip between <strong>ME 190</strong> (Design) &amp; <strong>ME 191</strong> (Build)</span>
+            <button type="button" class="phase-hint-close" id="phaseHintClose" aria-label="Dismiss hint">×</button>
+          </div>
         </div>
       </div>
 
@@ -1778,8 +1841,19 @@
         }, 230);
       }
 
+      var phaseHint = document.getElementById('phaseHint');
+      var phaseHintClose = document.getElementById('phaseHintClose');
+      function dismissPhaseHint() {
+        if (phaseHint) phaseHint.hidden = true;
+      }
+      if (phaseHintClose) {
+        phaseHintClose.addEventListener('click', dismissPhaseHint);
+      }
+      setTimeout(dismissPhaseHint, 9000);
+
       phaseBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
+          dismissPhaseHint();
           setPhase(btn.dataset.phaseTarget, true);
         });
       });

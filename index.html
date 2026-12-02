@@ -1,1058 +1,2110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIP HAPPENS // ME190 — Hybrid Hand-Actuated Espresso Machine</title>
-<meta name="description" content="Hybrid hand-actuated espresso machine — ME 190 senior capstone, CSU Sacramento. 9 bar, 120:1 mechanical advantage, 58 mm portafilter. Team Sip Happens, Spring 2026.">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="icon" type="image/png" href="assets/brand/favicon.png">
-<style>
-/* ================================================================
-   ME190 SIP HAPPENS — senior project site
-   Hybrid Hand-Actuated Espresso Machine
-   Group 1 · CSU Sacramento · Spring 2026
-   Palette: ice blue + white + black (light) with a black HUD zone
-   Accent: crema (the only warm tone — the organic signature)
-   ================================================================ */
-:root{
-  --paper:    #f2f6fb;
-  --white:    #ffffff;
-  --ink:      #0a0f16;
-  --ink-soft: #1a2330;
-  --ice:      #a8cdec;
-  --ice-mid:  #5e9fd6;
-  --ice-hot:  #2e7fc2;
-  --brand:    #3060c0;
-  --crema:    #c8873c;
-  --crema-soft:#e9d3b3;
-  --void:     #05080d;
-  --panel:    #0a0f18;
-  --panel-2:  #0e1522;
-  --line-d:   #223349;
-  --line-l:   #c9d9ea;
-  --text-d:   #eaf2fb;
-  --muted-d:  #7e93ab;
-  --muted-l:  #5d7188;
-  --display:  'Oswald', sans-serif;
-  --mono:     'JetBrains Mono', monospace;
-  --body:     'Inter', sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{
-  background:var(--paper);color:var(--ink);
-  font-family:var(--body);font-size:15px;line-height:1.55;
-  overflow-x:hidden;position:relative;
-}
-/* ---------- global FX: grid + scanlines ---------- */
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:
-    linear-gradient(to right, rgba(46,127,194,.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(46,127,194,.055) 1px, transparent 1px);
-  background-size:48px 48px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%, #000 40%, transparent 100%);
-          mask-image:radial-gradient(ellipse 90% 80% at 50% 40%, #000 40%, transparent 100%);
-}
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.5;
-  background:repeating-linear-gradient(0deg, rgba(10,15,22,.022) 0 1px, transparent 1px 3px);
-}
-.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sip Happens — ME 190 Hybrid Hand-Actuated Espresso Machine | CSU Sacramento</title>
+  <meta name="description" content="Sip Happens is a Sacramento State ME 190 senior capstone project: a hybrid, hand-actuated espresso machine delivering 9 bar extraction via a 120:1 worm-and-linkage drive and inline 754 W heating coil.">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <style>
+    /* ==========================================================================
+       SIP HAPPENS — ME 190 SENIOR CAPSTONE (DEEPER REBUILD)
+       Visual Identity: Roasted Espresso, Brushed Copper & Precision Stainless
+       Self-hosted Oswald, Inter & JetBrains Mono · Zero external dependencies
+       ========================================================================== */
+    :root {
+      /* Light Surfaces */
+      --bg-paper:      #F7F3EC;
+      --bg-card:       #FFFFFF;
+      --bg-subtle:     #EDE5D9;
+      --border-light:  #DDD2C2;
 
-/* ---------- glitch wordmark ---------- */
-.glitch{
-  font-family:var(--display);font-weight:700;text-transform:uppercase;
-  position:relative;display:inline-block;line-height:.94;letter-spacing:.01em;
-}
-.glitch::before,.glitch::after{
-  content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
-}
-.glitch::before{color:var(--ice-hot);z-index:-1;animation:gl-a 3.1s infinite steps(2,end)}
-.glitch::after{color:var(--crema);z-index:-2;animation:gl-b 2.7s infinite steps(2,end)}
-@keyframes gl-a{
-  0%,86%{transform:translate(0,0);clip-path:inset(0 0 0 0);opacity:.55}
-  87%{transform:translate(-3px,1px);clip-path:inset(12% 0 58% 0)}
-  90%{transform:translate(2px,-1px);clip-path:inset(64% 0 8% 0)}
-  93%{transform:translate(-1px,2px);clip-path:inset(30% 0 40% 0)}
-  96%,100%{transform:translate(0,0);clip-path:inset(0 0 0 0);opacity:.55}
-}
-@keyframes gl-b{
-  0%,80%{transform:translate(0,0);clip-path:inset(0 0 0 0);opacity:.5}
-  81%{transform:translate(3px,-2px);clip-path:inset(48% 0 22% 0)}
-  85%{transform:translate(-2px,1px);clip-path:inset(5% 0 78% 0)}
-  89%{transform:translate(1px,2px);clip-path:inset(70% 0 4% 0)}
-  92%,100%{transform:translate(0,0);clip-path:inset(0 0 0 0);opacity:.5}
-}
-.glitch:hover::before{animation:gl-a .45s infinite steps(2,end)}
-.glitch:hover::after{animation:gl-b .38s infinite steps(2,end)}
+      /* Dark Machined Surfaces */
+      --bg-espresso:   #0E0B09;
+      --bg-charcoal:   #17120F;
+      --bg-panel:      #211B17;
+      --bg-panel-2:    #2A221D;
+      --border-dark:   #3A3029;
 
-/* ---------- micro labels ---------- */
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted-l);display:flex;align-items:center;gap:10px}
-.eyebrow .sep{color:var(--ice-hot)}
-.live-dot{width:7px;height:7px;background:var(--crema);display:inline-block;animation:blip 1.6s infinite}
-@keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+      /* Ink & Contrast (WCAG AA+) */
+      --ink-dark:      #130F0C;
+      --ink-body:      #312922;
+      --ink-muted:     #5E5247;
+      --ink-light:     #F6F1EA;
+      --ink-light-dim: #BFB5AA;
 
-/* ---------- brackets ---------- */
-.brk{position:relative}
-.brk::before,.brk::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none}
-.brk::before{top:-1px;left:-1px;border-top:2px solid var(--ice-hot);border-left:2px solid var(--ice-hot)}
-.brk::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--ice-hot);border-right:2px solid var(--ice-hot)}
+      /* Accents */
+      --copper:        #B36522;
+      --copper-bright: #D8893F;
+      --copper-glow:   rgba(216, 137, 63, 0.16);
+      --copper-soft:   rgba(179, 101, 34, 0.10);
+      --steel:         #4E5B66;
+      --scs-red:       #CB1217;
 
-/* ---------- top bar ---------- */
-.topbar{
-  border-bottom:1px solid var(--line-l);
-  background:rgba(255,255,255,.7);backdrop-filter:blur(6px);
-  position:sticky;top:0;z-index:10;
-}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:17px}
-.brand-mug{width:27px;height:24px;flex:none;object-fit:contain;display:block}
-.brand .b-sep{color:var(--brand)}
-.status{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted-l);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+      /* Typography */
+      --font-display:  'Oswald', system-ui, sans-serif;
+      --font-body:     'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono:     'JetBrains Mono', ui-monospace, monospace;
 
-/* ---------- hero ---------- */
-.hero{padding-top:60px;padding-bottom:48px;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.hero .ghost{
-  position:absolute;right:-30px;top:-10px;font-family:var(--display);font-weight:700;
-  font-size:150px;line-height:1;color:rgba(46,127,194,.06);user-select:none;pointer-events:none;
-}
-.hero h1{font-size:clamp(40px,6.4vw,84px);margin:14px 0 6px}
-.hero h1 .accent{color:var(--brand)}
-.hero .h2{
-  font-family:var(--display);font-weight:600;font-size:clamp(17px,2.2vw,26px);
-  text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:18px;
-}
-.hero .h2 .i{color:var(--ice-hot)}
-.hero .sub{max-width:560px;color:var(--muted-l);font-size:15.5px}
-.hero .sub strong{color:var(--ink-soft)}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.tag{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-  border:1px solid var(--line-l);background:var(--white);color:var(--muted-l);
-  padding:7px 12px;
-}
-.tag.hot{border-color:var(--ice-hot);color:var(--ice-hot);background:rgba(46,127,194,.06)}
-.tag.crema{border-color:var(--crema);color:var(--crema);background:rgba(200,135,60,.07)}
-/* hero photo */
-.hero-fig{position:relative}
-.hero-fig .frame{
-  position:relative;background:var(--white);border:1px solid var(--line-l);
-  padding:12px;box-shadow:10px 12px 0 rgba(10,15,22,.07);
-}
-.hero-fig img{display:block;width:100%;height:auto}
-.hero-fig figcaption{
-  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--muted-l);padding:11px 4px 2px;display:flex;justify-content:space-between;
-}
-.hero-fig figcaption b{color:var(--ice-hot);font-weight:500}
+      /* Layout & Motion */
+      --max-w:         1200px;
+      --radius:        4px;
+      --ease-out:      cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-/* ---------- stat readouts ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:52px}
-.stat{background:linear-gradient(180deg,#fff,var(--white));border:1px solid var(--line-l);padding:18px 18px 15px;position:relative}
-.stat .v{font-family:var(--display);font-weight:700;font-size:42px;line-height:.95;color:var(--ice-hot);letter-spacing:.01em}
-.stat .v small{font-size:17px;color:var(--ink-soft);font-weight:500}
-.stat.crema .v{color:var(--crema)}
-.stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted-l);text-transform:uppercase;margin-top:9px}
-.stat .bar{display:flex;gap:3px;margin-top:11px}
-.stat .bar i{width:9px;height:6px;background:var(--ice-hot)}
-.stat.crema .bar i{background:var(--crema)}
-.stat .bar i.off{background:var(--line-l)}
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* ---------- dark HUD zone ---------- */
-.hud{
-  background:
-    radial-gradient(ellipse 70% 60% at 85% 0%, rgba(46,127,194,.14), transparent 60%),
-    radial-gradient(ellipse 50% 45% at 10% 100%, rgba(200,135,60,.07), transparent 60%),
-    linear-gradient(180deg,var(--panel-2),var(--void));
-  color:var(--text-d);padding:64px 0 70px;position:relative;
-  border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);
-}
-.hud::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(to right, rgba(168,205,236,.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(168,205,236,.05) 1px, transparent 1px);
-  background-size:48px 48px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
-          mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
-}
-.hud .eyebrow{color:var(--muted-d)}
-.hud h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,44px);text-transform:uppercase;margin:12px 0 30px;letter-spacing:.015em}
-.hud h2 .accent{color:var(--ice-hot)}
-.hud-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;position:relative}
-/* test plan panel */
-.testplan{margin-top:16px}
-.tp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
-.tp{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:baseline;padding:8px 2px;border-bottom:1px solid var(--line-d);font-size:12.5px;color:var(--muted-d)}
-.tp .w{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ice-hot)}
-.tp .t b{color:var(--text-d);font-weight:600}
-.tp.hot .w{color:var(--crema)}
-.tp.hot .t{color:var(--text-d)}
-.panel{
-  background:linear-gradient(180deg,var(--panel-2),var(--panel));
-  border:1px solid var(--line-d);padding:22px;position:relative;
-}
-.panel .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d)}
-.panel .p-head b{color:var(--ice-hot);font-weight:500}
-.panel img{display:block;width:100%;height:auto;border:1px solid var(--line-d)}
-.panel .fig-cap{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-d);margin-top:10px}
-.panel .fig-cap b{color:var(--ice-hot);font-weight:500}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
 
-/* gauge */
-.gauge{display:flex;gap:4px;margin:6px 0 4px}
-.gauge i{flex:1;height:26px;background:rgba(168,205,236,.10);position:relative}
-.gauge i.on{background:linear-gradient(180deg,var(--ice-mid),var(--ice-hot))}
-.gauge i.on.peak{background:linear-gradient(180deg,#7fb8e6,var(--ice-hot));box-shadow:0 0 12px rgba(46,127,194,.45)}
-.gauge i::after{content:"";position:absolute;inset:auto 0 -6px 0;height:1px;background:var(--line-d)}
-.readout{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
-.readout .big{font-family:var(--display);font-weight:700;font-size:54px;line-height:1;color:var(--text-d)}
-.readout .big small{font-size:20px;color:var(--muted-d);font-weight:500}
-.readout .unit{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted-d);text-transform:uppercase}
-.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--muted-d);margin-top:8px;letter-spacing:.08em}
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-/* steam cup */
-.cup-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:170px;margin-top:18px}
-.steam{stroke:var(--ice-mid);stroke-width:2;fill:none;stroke-linecap:round;opacity:0}
-.steam.s1{animation:steam 3.2s ease-in-out infinite}
-.steam.s2{animation:steam 3.2s ease-in-out .9s infinite}
-.steam.s3{animation:steam 3.2s ease-in-out 1.7s infinite}
-@keyframes steam{
-  0%{transform:translateY(8px);opacity:0}
-  35%{opacity:.75}
-  100%{transform:translateY(-26px);opacity:0}
-}
-.cup{stroke:var(--ice-mid);fill:none;stroke-width:2.5}
-.crema-arc{stroke:var(--crema);fill:rgba(200,135,60,.14);stroke-width:2.5}
-.cup-cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted-d);text-transform:uppercase;text-align:center}
-.cup-cap b{color:var(--crema);font-weight:500}
+    img, video, svg {
+      display: block;
+      max-width: 100%;
+    }
 
-/* spec rows */
-.specs{margin-top:26px;border-top:1px solid var(--line-d)}
-.spec{
-  display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;
-  padding:11px 2px;border-bottom:1px solid var(--line-d);font-size:13.5px;color:var(--text-d);
-}
-.spec .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted-d);text-transform:uppercase}
-.spec .val{font-family:var(--display);font-weight:600;font-size:16.5px;text-transform:uppercase;letter-spacing:.02em}
-.spec .val .c{color:var(--crema)}
-.spec .val .i{color:var(--ice-hot)}
+    a { color: inherit; }
 
-/* ---------- process steps ---------- */
-.process{padding:64px 0 20px}
-.process .eyebrow{color:var(--muted-l)}
-.process h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin:12px 0 34px}
-.process h2 .accent{color:var(--brand)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:44px}
-.step{background:var(--white);border:1px solid var(--line-l);padding:24px 22px;position:relative}
-.step .n{font-family:var(--display);font-weight:700;font-size:15px;color:var(--ice-hot);letter-spacing:.1em}
-.step .n b{font-size:30px;color:var(--ink)}
-.step h3{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;margin:10px 0 8px;letter-spacing:.03em}
-.step h3 .i{color:var(--ice-hot)}
-.step p{font-size:13.5px;color:var(--muted-l)}
-.step p strong{color:var(--ink-soft)}
-.step .foot{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--crema);margin-top:14px}
-.step:nth-child(2) .foot{color:var(--ice-hot)}
+    :focus-visible {
+      outline: 2px solid var(--copper-bright);
+      outline-offset: 3px;
+    }
 
-/* ---------- gallery ---------- */
-.gallery{padding:20px 0 64px}
-.gallery h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin:12px 0 30px}
-.gallery h2 .accent{color:var(--brand)}
-.g-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.g-item{background:var(--white);border:1px solid var(--line-l);padding:12px}
-.g-item img{display:block;width:100%;height:240px;object-fit:cover}
-.g-item.g-video{position:relative}
-.g-item.g-video video{display:block;width:100%;height:240px;object-fit:cover;background:#0a0f16}
-.g-item.g-wide.g-video video{height:320px;object-fit:cover;object-position:center}
-.g-video .v-badge{position:absolute;top:22px;left:22px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--ice-hot);background:rgba(10,15,22,.72);border:1px solid var(--line-d);padding:4px 9px;z-index:2}
-.g-item.drawing img{object-fit:contain;background:#fff;border:1px solid var(--line-l);padding:8px}
-.g-item.g-wide{grid-column:1/-1}
-.g-item.g-wide img{height:320px;object-fit:cover;object-position:center}
-@media (max-width:640px){.g-item.g-wide img{height:200px}.g-item.g-wide.g-video video{height:200px}}
-.g-item figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-l);padding:11px 4px 2px;display:flex;justify-content:space-between}
-.g-item figcaption b{color:var(--ice-hot);font-weight:500}
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      z-index: 1000;
+      text-decoration: none;
+      border: 1px solid var(--copper-bright);
+    }
+    .skip-link:focus { top: 12px; }
 
-/* ---------- team ---------- */
-.team{
-  padding:64px 0 40px;position:relative;
-  background-color:var(--white);
-  background-image:
-    linear-gradient(to right, rgba(48,96,192,.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(48,96,192,.06) 1px, transparent 1px);
-  background-size:40px 40px;
-  border-top:1px solid var(--line-l);
-}
-.team .eyebrow{color:var(--muted-l)}
-.team h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin:12px 0 10px}
-.team h2 .accent{color:var(--brand)}
-.team .lead{color:var(--muted-l);max-width:640px;margin-bottom:34px;font-size:14.5px}
-.team .lead strong{color:var(--ink-soft)}
-.tags{display:flex;flex-wrap:wrap;gap:26px 22px;justify-content:center}
-.tagcard{
-  background:var(--white);border:3px solid var(--ink);border-radius:16px;
-  padding:20px 26px 20px;min-width:250px;max-width:300px;flex:1 1 240px;
-  box-shadow:7px 9px 0 rgba(10,15,22,.14);transform:rotate(-1.2deg);
-}
-.tagcard:nth-child(2n){transform:rotate(1.4deg)}
-.tagcard:nth-child(3n){transform:rotate(-.6deg)}
-.tagcard .tc-top{display:flex;align-items:center;gap:13px}
-.tagcard .tc-mug{width:44px;height:39px;flex:none;object-fit:contain;display:block}
-.tagcard .tc-name{
-  font-weight:800;font-size:29px;line-height:1;color:var(--brand);
-  letter-spacing:.005em;transform:rotate(-2deg);display:inline-block;
-}
-.tagcard .tc-role{font-weight:700;font-size:14.5px;color:var(--ink);margin-top:10px;transform:rotate(-.5deg)}
-.tagcard .tc-note{font-weight:600;font-size:11.5px;color:var(--muted-l);margin-top:4px}
-.tagcard .tc-contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-l)}
-.tagcard .tc-contact a{
-  font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--brand);text-decoration:none;border:1px solid var(--brand);border-radius:6px;
-  padding:5px 9px;transition:background .15s ease,color .15s ease;
-}
-.tagcard .tc-contact a:hover{background:var(--brand);color:#fff}
-.tagcard .tc-contact .tc-none{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-l);opacity:.55;border:1px dashed var(--line-l);border-radius:6px;padding:5px 9px}
-.crew-fig{margin:46px auto 0;max-width:860px}
-.crew-fig .frame{background:var(--white);border:1px solid var(--line-l);padding:12px;box-shadow:10px 12px 0 rgba(10,15,22,.07)}
-.crew-fig img{display:block;width:100%;height:auto}
-.crew-fig figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-l);padding:11px 4px 2px;display:flex;justify-content:space-between}
-.crew-fig figcaption b{color:var(--ice-hot);font-weight:500}
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-/* ---------- footer ---------- */
-footer{padding:30px 0 40px}
-footer .wrap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-l)}
-footer .tail{color:var(--ice-hot)}
+    /* Drafting Grid */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(19, 15, 12, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 15, 12, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
 
-/* ---------- sponsor (SendCutSend — brand-compliant, featured) ---------- */
-.sponsor{padding:64px 0 0}
-.sponsor .eyebrow{color:var(--muted-l)}
-.sponsor h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,42px);text-transform:uppercase;margin:12px 0 10px}
-.sponsor h2 .accent{color:var(--brand)}
-.sponsor .lead{color:var(--muted-l);max-width:720px;margin-bottom:30px;font-size:15px}
-.sponsor .lead strong{color:var(--ink-soft)}
-/* featured card */
-.scs-card{
-  background:var(--white);border:1px solid var(--line-l);border-top:3px solid #cb1217;
-  padding:38px 40px 32px;position:relative;
-}
-.scs-top{display:grid;grid-template-columns:1.05fr 1fr;gap:38px;align-items:center}
-.scs-logo{height:70px;width:auto;display:block;margin-bottom:18px}
-.scs-card .scs-desc{font-size:14.5px;color:var(--ink-soft);line-height:1.7}
-.scs-card .scs-desc strong{color:var(--ink)}
-.scs-stats{display:grid;grid-template-columns:1fr 1.5fr;gap:0}
-.scs-stat{padding:4px 0}
-.scs-stat .n{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--ink);display:block}
-.scs-stat .n.red{color:#cb1217}
-.scs-stat .l,.scs-thanks .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-l);display:block;margin-top:9px;line-height:1.7}
-.scs-thanks{border-left:1px solid var(--line-l);padding:4px 0 4px 26px}
-.scs-thanks .t{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,42px);line-height:1.05;color:var(--ink);display:block}
-.scs-parts{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;padding-top:22px;border-top:1px dashed var(--line-l)}
-.scs-parts .tag{border-color:var(--line-l);background:var(--paper)}
-.scs-parts .tag.hot{border-color:#cb1217;color:#cb1217;background:rgba(203,18,23,.05)}
-/* dark CTA band — white logo variant per SCS brand rules (white logo on dark bg) */
-.scs-cta{background:var(--ink);color:#d7e2ef;margin-top:30px;padding:54px 0 58px;position:relative;overflow:hidden}
-.scs-cta::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(168,205,236,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(168,205,236,.06) 1px,transparent 1px);
-  background-size:44px 44px;
-  -webkit-mask-image:radial-gradient(120% 150% at 85% 50%,#000 0%,transparent 72%);
-  mask-image:radial-gradient(120% 150% at 85% 50%,#000 0%,transparent 72%);
-}
-.scs-cta .wrap{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:center}
-.scs-cta .ct-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);margin-bottom:14px}
-.scs-cta h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,34px);text-transform:uppercase;line-height:1.15;color:#fff}
-.scs-cta h3 .accent{color:var(--ice)}
-.scs-cta p{font-size:14.5px;color:#a9bdd4;margin-top:12px;max-width:460px}
-.scs-contact{text-align:left}
-.scs-mail{
-  display:inline-block;font-family:var(--display);font-weight:700;font-size:clamp(20px,2.6vw,30px);
-  color:#fff;text-decoration:none;letter-spacing:.01em;
-  border:1px solid rgba(168,205,236,.35);padding:14px 22px;position:relative;transition:border-color .3s ease,background .3s ease;
-}
-.scs-mail::after{content:"↗";margin-left:10px;color:var(--ice);font-size:.8em}
-.scs-mail:hover{border-color:var(--ice);background:rgba(46,127,194,.14)}
-.scs-contact .sub{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7d93ab;margin-top:14px}
-.scs-cta .scs-logo{height:44px;width:auto;position:absolute;top:30px;right:40px;opacity:.9}
-.scs-cta .scs-note{
-  position:relative;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-  color:#7d93ab;margin-top:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
-.scs-cta .scs-note a{color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(168,205,236,.35)}
-.scs-cta .scs-note a:hover{border-bottom-color:var(--ice)}
+    /* Typography */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+    }
+    .dark-zone .eyebrow { color: var(--copper-bright); }
 
-/* ---------- phase roadmap (ME 190 / ME 191) ---------- */
-.phase{padding:56px 0 64px}
-.phase .eyebrow{color:var(--muted-l)}
-.phase h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin:12px 0 30px}
-.phase h2 .accent{color:var(--brand)}
-.rail{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.rail::before{
-  content:"";position:absolute;left:22px;top:8px;bottom:8px;width:2px;
-  background:linear-gradient(180deg,var(--ice-hot) 0%, var(--ice-hot) 55%, var(--line-l) 55%, var(--line-l) 100%);
-}
-.phase-card{
-  position:relative;padding:22px 22px 22px 62px;background:var(--white);
-  border:1px solid var(--line-l);
-}
-.phase-card .dot{
-  position:absolute;left:14px;top:24px;width:18px;height:18px;border-radius:50%;
-  background:var(--ice-hot);box-shadow:0 0 0 5px rgba(46,127,194,.15);
-}
-.phase-card.next{border-color:var(--crema);background:linear-gradient(180deg,#fff, #fdf8f1)}
-.phase-card.next .dot{background:var(--crema);box-shadow:0 0 0 5px rgba(200,135,60,.18);animation:blip 1.6s infinite}
-.phase-card .ph-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-l)}
-.phase-card .ph-k b{color:var(--ice-hot);font-weight:500}
-.phase-card.next .ph-k b{color:var(--crema)}
-.phase-card h3{font-family:var(--display);font-weight:700;font-size:23px;text-transform:uppercase;margin:7px 0 8px;letter-spacing:.02em}
-.phase-card p{font-size:13.5px;color:var(--muted-l)}
-.phase-card p strong{color:var(--ink-soft)}
-.phase-card ul{margin:12px 0 0;padding:0;list-style:none}
-.phase-card li{font-size:12.5px;color:var(--muted-l);padding:6px 0 6px 18px;position:relative;border-bottom:1px dashed var(--line-l)}
-.phase-card li:last-child{border-bottom:none}
-.phase-card li::before{content:"▸";position:absolute;left:2px;color:var(--ice-hot)}
-.phase-card.next li::before{color:var(--crema)}
-.phase-card li b{color:var(--ink-soft);font-weight:600}
-.phase-card .ph-status{
-  display:inline-block;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
-  text-transform:uppercase;padding:5px 10px;border:1px solid var(--line-l);color:var(--muted-l);
-}
-.phase-card.next .ph-status{border-color:var(--crema);color:var(--crema);background:rgba(200,135,60,.06)}
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.04;
+      letter-spacing: 0.015em;
+      color: var(--ink-dark);
+    }
+    .dark-zone h2, .dark-zone h3, .dark-zone h4 { color: var(--ink-light); }
 
-/* ---------- animations: scroll reveal ---------- */
-[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
-[data-reveal="left"]{transform:translateX(-32px)}
-[data-reveal="right"]{transform:translateX(32px)}
-[data-reveal].in{opacity:1;transform:none}
-/* stagger children */
-.stagger>*{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
-.stagger.in>*{opacity:1;transform:none}
-.stagger.in:not(.settled)>*:nth-child(1){transition-delay:.04s}
-.stagger.in:not(.settled)>*:nth-child(2){transition-delay:.11s}
-.stagger.in:not(.settled)>*:nth-child(3){transition-delay:.18s}
-.stagger.in:not(.settled)>*:nth-child(4){transition-delay:.25s}
-.stagger.in:not(.settled)>*:nth-child(5){transition-delay:.32s}
-.stagger.in:not(.settled)>*:nth-child(6){transition-delay:.39s}
-.stagger.in:not(.settled)>*:nth-child(7){transition-delay:.46s}
-.stagger.in:not(.settled)>*:nth-child(8){transition-delay:.53s}
-.stagger.in:not(.settled)>*:nth-child(9){transition-delay:.60s}
-/* hero entrance (first paint) */
-@keyframes hero-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.hero .hero-grid>*{animation:hero-up .8s cubic-bezier(.2,.7,.3,1) both}
-.hero .hero-grid>*:nth-child(2){animation-delay:.15s}
-.hero .hero-meta .tag{animation:hero-up .6s cubic-bezier(.2,.7,.3,1) both}
-.hero .hero-meta .tag:nth-child(1){animation-delay:.35s}
-.hero .hero-meta .tag:nth-child(2){animation-delay:.42s}
-.hero .hero-meta .tag:nth-child(3){animation-delay:.49s}
-.hero .hero-meta .tag:nth-child(4){animation-delay:.56s}
-.hero .hero-meta .tag:nth-child(5){animation-delay:.63s}
-/* gauge: bars sweep in when section enters */
-.hud .gauge i{transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
-.hud .in .gauge i{transform:scaleY(1)}
-.hud .in .gauge i:nth-child(1){transition-delay:.05s}.hud .in .gauge i:nth-child(2){transition-delay:.1s}
-.hud .in .gauge i:nth-child(3){transition-delay:.15s}.hud .in .gauge i:nth-child(4){transition-delay:.2s}
-.hud .in .gauge i:nth-child(5){transition-delay:.25s}.hud .in .gauge i:nth-child(6){transition-delay:.3s}
-.hud .in .gauge i:nth-child(7){transition-delay:.35s}.hud .in .gauge i:nth-child(8){transition-delay:.4s}
-.hud .in .gauge i:nth-child(9){transition-delay:.45s}
-/* stat bars: fill in sequence */
-.stat .bar i{transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
-.stat.in .bar i{transform:scaleX(1)}
-.stat.in .bar i:nth-child(1){transition-delay:.10s}.stat.in .bar i:nth-child(2){transition-delay:.16s}
-.stat.in .bar i:nth-child(3){transition-delay:.22s}.stat.in .bar i:nth-child(4){transition-delay:.28s}
-.stat.in .bar i:nth-child(5){transition-delay:.34s}.stat.in .bar i:nth-child(6){transition-delay:.40s}
-.stat.in .bar i:nth-child(7){transition-delay:.46s}.stat.in .bar i:nth-child(8){transition-delay:.52s}
-.stat.in .bar i:nth-child(9){transition-delay:.58s}
-/* hover micro-interactions */
-.stat,.step,.g-item,.tagcard,.scs-card{transition-property:opacity,transform,box-shadow,border-color}
-.stat{transition-duration:.35s}.step{transition-duration:.35s}
-.g-item{transition-duration:.35s}.tagcard{transition-duration:.3s}
-.scs-card{transition-duration:.35s}
-.stat:hover{transform:translateY(-4px);box-shadow:8px 10px 0 rgba(10,15,22,.08);border-color:var(--ice-hot)}
-.step:hover{transform:translateY(-5px);box-shadow:10px 12px 0 rgba(10,15,22,.07);border-color:var(--ice-hot)}
-.g-item:hover{transform:translateY(-4px);box-shadow:9px 11px 0 rgba(10,15,22,.07)}
-.g-item:hover img{transform:scale(1.025)}
-.g-item img{transition:transform .6s cubic-bezier(.2,.7,.3,1)}
-.tagcard:hover{transform:rotate(0deg) translateY(-5px) scale(1.015);box-shadow:10px 14px 0 rgba(10,15,22,.16);border-color:var(--brand)}
-.hero-fig .frame{transition:transform .4s cubic-bezier(.2,.7,.3,1),box-shadow .4s ease}
-.hero-fig:hover .frame{transform:translate(-3px,-3px);box-shadow:14px 16px 0 rgba(10,15,22,.1)}
-.panel{transition:transform .4s cubic-bezier(.2,.7,.3,1),border-color .3s ease}
-.panel:hover{transform:translateY(-3px);border-color:#31465f}
-.topbar .brand{cursor:default}
-.topbar{transition:box-shadow .3s ease,background .3s ease}
-.topbar.scrolled{box-shadow:0 8px 24px rgba(10,15,22,.10);background:rgba(255,255,255,.92)}
-footer .tail{transition:color .3s ease}
-footer .tail:hover{color:var(--crema)}
-/* reduced motion: kill everything, keep content visible */
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
-  [data-reveal],.stagger>*,.hero .hero-grid>*,.hero .hero-meta .tag{opacity:1 !important;transform:none !important}
-  .hud .gauge i,.stat .bar i{transform:none !important}
-  html{scroll-behavior:auto}
-}
+    .section-head {
+      max-width: 740px;
+      margin-bottom: 40px;
+    }
+    .section-head h2 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      margin-top: 10px;
+    }
+    .section-head h2 span { color: var(--copper); }
+    .dark-zone .section-head h2 span { color: var(--copper-bright); }
+    .section-head p {
+      margin-top: 14px;
+      font-size: 16.5px;
+      color: var(--ink-muted);
+    }
+    .dark-zone .section-head p { color: var(--ink-light-dim); }
 
-/* ---------- responsive ---------- */
-@media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:30px}
-  .hero-fig{order:-1;max-width:520px}
-  .hero .ghost{font-size:110px}
-  .hud-grid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr;gap:14px}
-  .rail{grid-template-columns:1fr}
-  .rail::before{display:none}
-  .phase-card{padding-left:22px}
-  .phase-card .dot{display:none}
-  .scs-top{grid-template-columns:1fr;gap:26px}
-  .scs-cta .wrap{grid-template-columns:1fr;gap:30px}
-  .scs-cta .scs-logo{display:none}
-}
-@media (max-width:860px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .hero .ghost{display:none}
-  .spec{grid-template-columns:130px 1fr;gap:10px}
-  .stat .v{font-size:32px;white-space:nowrap}
-  .stat .v small{font-size:14px}
-  .stat{padding:15px 14px 13px}
-  .g-grid{grid-template-columns:1fr}
-  .g-item img{height:200px}
-  .g-item.g-video video{height:200px}
-  .tags{gap:20px 16px}
-  .tagcard{min-width:0;flex:1 1 220px;padding:18px 20px}
-  .tagcard .tc-name{font-size:26px}
-  .topbar .wrap{height:auto;padding-top:8px;padding-bottom:8px}
-  .brand{font-size:14px;gap:7px;white-space:nowrap}
-  .brand-mug{width:22px;height:20px}
-  .status{font-size:9px;letter-spacing:.12em}
-  .status .exfil{display:none}
-  .tp-grid{grid-template-columns:1fr}
-}
-/* ============ DOCUMENTATION ============ */
-.docs{background:var(--void);color:var(--text-d);border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);padding:78px 0}
-.docs .eyebrow{margin-bottom:14px}
-.docs .p-head h2{margin-bottom:14px}
-.docs .lede{max-width:760px;color:var(--muted-d);font-size:17px;margin-bottom:32px}
-.docs-toggle{display:inline-flex;align-items:center;gap:14px;background:var(--crema);color:var(--void);border:1px solid var(--crema);padding:16px 24px;cursor:pointer;font-family:var(--mono);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;border-radius:2px;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
-.docs-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(200,135,60,.32)}
-.docs-toggle:active{transform:translateY(0)}
-.docs-toggle .dt-ico{font-size:16px;line-height:1}
-.docs-toggle .dt-hint{font-family:var(--body);font-weight:400;text-transform:none;letter-spacing:0;color:rgba(5,8,13,.72);font-size:12px}
-.docs-toggle[aria-expanded="true"]{background:transparent;color:var(--crema);border-color:var(--crema)}
-.docs-toggle[aria-expanded="true"] .dt-hint{color:rgba(200,135,60,.72)}
-.docs-panel{display:none;margin-top:26px;border:1px dashed var(--line-d);background:var(--panel);padding:26px}
-.docs-panel.open{display:block;animation:docsIn .32s ease both}
-@keyframes docsIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.doc-card{position:relative;background:var(--panel-2);border:1px solid var(--line-d);padding:24px;display:flex;flex-direction:column;transition:transform .14s ease,border-color .14s ease}
-.doc-card:hover{transform:translateY(-3px);border-color:rgba(200,135,60,.55)}
-.doc-card .dc-idx{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--crema);display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.doc-card .dc-ico{font-size:22px}
-.doc-card h3{font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:.01em;color:var(--text-d)}
-.doc-card p{color:var(--muted-d);font-size:13.5px;line-height:1.55;margin-bottom:16px;flex:1}
-.doc-card .dc-meta{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted-d);text-transform:uppercase;margin-bottom:14px}
-.doc-card .dc-meta b{color:var(--text-d);font-weight:600}
-.doc-card a.dl{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--crema);border:1px solid rgba(200,135,60,.5);padding:9px 13px;border-radius:2px;transition:background .12s ease,color .12s ease}
-.doc-card a.dl:hover{background:var(--crema);color:var(--void)}
-.docs-grid .doc-card{border-left:3px solid rgba(200,135,60,.35)}
-@media (max-width:960px){
- .docs{padding:54px 0}
- .docs-grid{grid-template-columns:1fr;gap:14px}
-}
-@media (max-width:560px){
-  .eyebrow-dept{display:none}
-  .hero{padding-top:44px}
-  .hero h1{font-size:clamp(34px,10vw,44px)}
-  .hud{padding:48px 0 54px}
-  .g-item img{height:180px}
-  .scs-stats{grid-template-columns:1fr}
-  .scs-stat{border-top:1px dashed var(--line-l);padding:14px 0 0;margin-top:14px}
-  .scs-stat:first-child{border-top:none;margin-top:0;padding-top:0}
-  .scs-thanks{border-left:none;padding:14px 0 0;margin-top:14px}
-  .scs-cta{padding:44px 0 48px}
-}
-</style>
+    /* Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      border-color: var(--bg-espresso);
+    }
+    .btn-primary:hover {
+      background: var(--copper);
+      border-color: var(--copper);
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      border-color: var(--border-light);
+    }
+    .btn-secondary:hover {
+      border-color: var(--copper);
+      color: var(--copper);
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--ink-muted);
+      border-radius: 2px;
+    }
+    .chip.accent {
+      border-color: var(--copper);
+      color: var(--copper);
+      background: var(--copper-soft);
+    }
+
+    /* ==========================================================================
+       HEADER / NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      transition: box-shadow 0.25s ease;
+    }
+    .site-header.scrolled {
+      box-shadow: 0 10px 30px rgba(14, 11, 9, 0.08);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 30px;
+      height: 27px;
+      object-fit: contain;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--copper);
+      border-left: 1px solid var(--border-light);
+      padding-left: 10px;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-list a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-muted);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-list a:hover,
+    .nav-list a[aria-current="true"] {
+      color: var(--ink-dark);
+      border-bottom-color: var(--copper);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    @media (max-width: 920px) {
+      .nav-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .primary-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: 0 14px 32px rgba(14, 11, 9, 0.12);
+        display: none;
+      }
+      .primary-nav.open { display: block; }
+      .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 24px 16px;
+      }
+      .nav-list a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--bg-subtle);
+      }
+      .nav-list li:last-child a { border-bottom: none; }
+    }
+
+    /* ==========================================================================
+       1. HERO & INTERACTIVE VIEWPORT + METRICS
+       ========================================================================== */
+    .hero {
+      padding: 52px 0 36px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(46px, 6.8vw, 88px);
+      line-height: 0.94;
+      margin: 14px 0 10px;
+    }
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2.2vw, 26px);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--copper);
+      margin-bottom: 18px;
+    }
+    .hero-copy {
+      font-size: 16.5px;
+      color: var(--ink-body);
+      max-width: 560px;
+    }
+    .hero-copy strong { color: var(--ink-dark); font-weight: 600; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .hero-media {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 14px;
+      border-radius: var(--radius);
+      box-shadow: 0 22px 48px rgba(19, 15, 12, 0.09);
+      position: relative;
+    }
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 24px;
+      height: 24px;
+      border-top: 2px solid var(--copper);
+      border-left: 2px solid var(--copper);
+    }
+    .hero-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--bg-espresso);
+      aspect-ratio: 1151 / 863;
+    }
+    .hero-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s ease;
+    }
+    .hero-views {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .view-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      background: var(--bg-paper);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .view-btn[aria-pressed="true"] {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      border-color: var(--bg-espresso);
+    }
+
+    .media-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .media-cap b { color: var(--copper); font-weight: 600; }
+
+    /* Key Metrics Strip */
+    .metrics-strip { padding: 14px 0 64px; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--copper);
+      padding: 22px 20px;
+      border-radius: var(--radius);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+    }
+    .metric-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(19, 15, 12, 0.08);
+    }
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-dark);
+    }
+    .metric-val small {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--copper);
+      margin-left: 3px;
+    }
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+    .metric-sub { font-size: 13px; color: var(--ink-body); margin-top: 6px; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .hero { padding-top: 34px; }
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       2. PROBLEM, DESIGN GOALS, ARCHITECTURE & INTERACTIVE DRIVETRAIN
+       ========================================================================== */
+    .how-section {
+      padding: 76px 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .goal-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      padding: 28px;
+      border-radius: var(--radius);
+    }
+    .goal-box h3 { font-size: 22px; margin-bottom: 10px; }
+    .goal-box p { font-size: 15px; color: var(--ink-body); }
+
+    /* System Flow Schematic */
+    .schematic-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+    .schematic-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .schematic-head h3 { font-size: 22px; }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .flow-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+    .flow-node:hover {
+      border-color: var(--copper);
+      transform: translateY(-2px);
+    }
+    .flow-node .fn-id {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--copper);
+      text-transform: uppercase;
+    }
+    .flow-node h4 {
+      font-size: 18px;
+      margin: 6px 0 6px;
+    }
+    .flow-node p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .flow-node .fn-spec {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 960px) {
+      .goals-grid { grid-template-columns: 1fr; }
+      .flow-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .flow-steps { grid-template-columns: 1fr; }
+    }
+
+    /* Interactive Drivetrain & Pressure Simulator */
+    .sim-card {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(216, 137, 63, 0.14), transparent 55%),
+        var(--bg-espresso);
+      color: var(--ink-light);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .sim-card h3 { color: var(--ink-light); font-size: 28px; margin-top: 8px; }
+    .sim-card p { color: var(--ink-light-dim); font-size: 14.5px; margin-top: 8px; }
+
+    .sim-controls { margin-top: 20px; }
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-light-dim);
+    }
+    .slider-head strong { color: var(--copper-bright); font-size: 13px; }
+    input[type="range"].force-slider {
+      width: 100%;
+      accent-color: var(--copper-bright);
+      cursor: pointer;
+      height: 6px;
+    }
+    .sim-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sim-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 13px;
+      background: var(--bg-panel);
+      color: var(--ink-light-dim);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sim-btn[aria-pressed="true"], .sim-btn:hover {
+      background: var(--copper);
+      color: #FFFFFF;
+      border-color: var(--copper);
+    }
+
+    .sim-visual {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .gauge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .gauge-svg { width: 220px; height: 125px; overflow: visible; }
+    .sim-readouts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 14px;
+    }
+    .sr-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      padding: 10px 12px;
+      border-radius: 2px;
+    }
+    .sr-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-light-dim);
+    }
+    .sr-box strong {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--copper-bright);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 900px) {
+      .sim-card { grid-template-columns: 1fr; padding: 24px; }
+    }
+
+    /* ==========================================================================
+       3. SPECIFICATIONS & SUBSYSTEM TABS (DARK ZONE)
+       ========================================================================== */
+    .dark-zone {
+      background:
+        radial-gradient(ellipse 65% 55% at 85% 5%, rgba(216, 137, 63, 0.10), transparent 60%),
+        linear-gradient(180deg, var(--bg-charcoal), var(--bg-espresso));
+      color: var(--ink-light);
+      padding: 80px 0;
+    }
+    .specs-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .dark-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-light-dim);
+      margin-bottom: 16px;
+    }
+    .panel-head b { color: var(--copper-bright); font-weight: 600; }
+    .dark-panel img {
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .spec-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .spec-tab {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      background: var(--bg-charcoal);
+      color: var(--ink-light-dim);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .spec-tab[aria-selected="true"] {
+      background: var(--copper);
+      color: #FFFFFF;
+      border-color: var(--copper);
+    }
+    .spec-tabpanel[hidden] { display: none; }
+
+    .spec-list { border-top: 1px solid var(--border-dark); }
+    .spec-item {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-dark);
+      align-items: baseline;
+    }
+    .spec-item dt {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-light-dim);
+    }
+    .spec-item dd {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+    .spec-item dd strong { color: var(--copper-bright); }
+
+    .tp-list { list-style: none; border-top: 1px solid var(--border-dark); }
+    .tp-list li {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 13.5px;
+      color: var(--ink-light-dim);
+      align-items: baseline;
+    }
+    .tp-week {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--copper-bright);
+    }
+    .tp-list li.tp-final { color: var(--ink-light); }
+    .tp-list li.tp-final strong { color: var(--copper-bright); }
+
+    @media (max-width: 960px) { .specs-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .spec-item { grid-template-columns: 1fr; gap: 4px; } }
+
+    /* ==========================================================================
+       4. DESIGN & FABRICATION GALLERY + LIGHTBOX
+       ========================================================================== */
+    .gallery-section { padding: 80px 0; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover { border-color: var(--copper); color: var(--ink-dark); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      border-color: var(--bg-espresso);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .gal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 14px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+    }
+    .gal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(19, 15, 12, 0.08);
+    }
+    .gal-card.wide { grid-column: 1 / -1; }
+    .gal-card.hidden { display: none; }
+
+    .gal-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+    }
+    .gal-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .gal-card.wide img {
+      height: auto;
+      aspect-ratio: 2560 / 863;
+      object-fit: cover;
+    }
+    .gal-card.drawing img {
+      height: 310px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 1px solid var(--bg-subtle);
+      padding: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gal-card img, .gal-card.drawing img { height: 220px; }
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(14, 11, 9, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-dialog {
+      max-width: 1080px;
+      width: 100%;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 18px;
+      position: relative;
+    }
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .lb-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper-bright);
+    }
+    .lb-close {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--bg-panel);
+      color: var(--ink-light);
+      border: 1px solid var(--border-dark);
+      padding: 7px 12px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .lb-close:hover { border-color: var(--copper-bright); color: var(--copper-bright); }
+    .lb-img-wrap {
+      background: #0A0807;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 74vh;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .lb-img-wrap img {
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .lb-cap {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--ink-light-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lb-nav { display: flex; gap: 8px; }
+
+    /* ==========================================================================
+       5. DEMONSTRATION VIDEOS
+       ========================================================================== */
+    .demo-section {
+      padding: 80px 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .demo-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .demo-card video {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--bg-espresso);
+      border-radius: 2px;
+    }
+    .demo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .speed-group { display: flex; gap: 4px; }
+    .speed-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 4px 8px;
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .speed-btn[aria-pressed="true"] {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      border-color: var(--bg-espresso);
+    }
+    .demo-card h3 { font-size: 22px; margin-top: 10px; }
+    .demo-card p { font-size: 14.5px; color: var(--ink-body); margin-top: 6px; }
+
+    @media (max-width: 820px) { .demo-grid { grid-template-columns: 1fr; } }
+
+    /* ==========================================================================
+       6. TEAM, ROADMAP, SPONSOR & DOCUMENTATION
+       ========================================================================== */
+    .team-section { padding: 80px 0; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .member-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.25s var(--ease-out);
+    }
+    .member-card:hover {
+      border-color: var(--copper);
+      transform: translateY(-3px);
+    }
+    .member-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+    .member-card h3 { font-size: 22px; margin-top: 8px; }
+    .member-note { font-size: 13.5px; color: var(--ink-muted); margin-top: 8px; }
+    .member-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-light);
+    }
+    .member-links a {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--copper);
+      border: 1px solid var(--copper);
+      padding: 4px 8px;
+      border-radius: 2px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .member-links a:hover { background: var(--copper); color: #FFFFFF; }
+
+    .crew-photo {
+      margin-top: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 14px;
+      border-radius: var(--radius);
+    }
+    .crew-photo img {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 1080px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .team-grid { grid-template-columns: 1fr; } }
+
+    .roadmap-sponsor {
+      padding: 76px 0;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--steel);
+      padding: 26px;
+      border-radius: var(--radius);
+    }
+    .phase-card.active { border-left-color: var(--copper); }
+    .phase-card h3 { font-size: 24px; margin: 8px 0 10px; }
+    .phase-card ul { list-style: none; margin-top: 14px; }
+    .phase-card li {
+      font-size: 14px;
+      color: var(--ink-body);
+      padding: 6px 0 6px 16px;
+      position: relative;
+      border-bottom: 1px dashed var(--border-light);
+    }
+    .phase-card li:last-child { border-bottom: none; }
+    .phase-card li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--copper);
+      font-weight: 700;
+    }
+
+    .sponsor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--scs-red);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .sponsor-logo { height: 58px; width: auto; margin-bottom: 16px; }
+    .sponsor-grant {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--scs-red);
+      line-height: 1;
+    }
+    .sponsor-cta {
+      margin-top: 20px;
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .sponsor-cta img { height: 36px; width: auto; }
+    .sponsor-cta p {
+      color: var(--ink-light-dim);
+      font-size: 14.5px;
+      max-width: 560px;
+      margin-top: 6px;
+    }
+    .sponsor-mail {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-decoration: none;
+      border: 1px solid var(--copper-bright);
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      transition: background-color 0.2s ease;
+    }
+    .sponsor-mail:hover { background: var(--copper); }
+
+    @media (max-width: 860px) { .roadmap-grid, .sponsor-card { grid-template-columns: 1fr; } }
+
+    /* Documentation */
+    .docs-section { padding: 80px 0; }
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .doc-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-left: 3px solid var(--copper-bright);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .doc-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper-bright);
+    }
+    .doc-card h3 { font-size: 24px; margin: 10px 0 10px; }
+    .doc-card p { font-size: 14.5px; color: var(--ink-light-dim); margin-bottom: 18px; flex: 1; }
+    .doc-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 16px;
+    }
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--bg-espresso);
+      background: var(--copper-bright);
+      padding: 11px 16px;
+      border-radius: var(--radius);
+      transition: background-color 0.2s ease;
+    }
+    .doc-link:hover { background: #E99F57; }
+
+    @media (max-width: 860px) { .docs-grid { grid-template-columns: 1fr; } }
+
+    .site-footer {
+      background: var(--bg-espresso);
+      color: var(--ink-light-dim);
+      border-top: 1px solid var(--border-dark);
+      padding: 28px 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .footer-inner span { color: var(--copper-bright); }
+
+    /* Reveal & Reduced Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<!-- ============ TOP BAR ============ -->
-<div class="topbar">
-  <div class="wrap">
-    <div class="brand"><img class="brand-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo"> SIP HAPPENS<span class="b-sep">//</span>ME190</div>
-    <div class="status"><span class="live-dot"></span>GROUP 1 · ME 190 · SPRING 2026</div>
-  </div>
-</div>
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens coffee mug emblem" width="30" height="27">
+        <span>Sip Happens</span>
+        <span class="brand-tag">ME 190</span>
+      </a>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap">
-    <div class="ghost">9 BAR</div>
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow"><span class="live-dot"></span>CSU SACRAMENTO <span class="sep">//</span> <span class="eyebrow-dept">DEPT. OF MECHANICAL ENGINEERING</span></div>
-        <h1 class="glitch" data-text="SIP HAPPENS">SIP HAPPENS</h1>
-        <div class="h2">HYBRID HAND-ACTUATED <span class="i">ESPRESSO MACHINE</span></div>
-        <p class="sub">A lever-driven espresso machine that turns <strong>~10&nbsp;lbf of hand force into ~500&nbsp;lbf at the piston</strong> through a 120:1 worm-and-linkage drive — pulling industry-standard <strong>9&nbsp;bar</strong> double shots through a 58&nbsp;mm portafilter, with a coil-fired water path heated to 190–205°F. Designed, machined, printed, assembled, and documented by <strong>Team Sip Happens</strong>.</p>
-        <div class="hero-meta">
-          <span class="tag hot">ME 190 · SENIOR CAPSTONE</span>
-          <span class="tag">58 MM PORTAFILTER</span>
-          <span class="tag">304/316 STAINLESS</span>
-          <span class="tag crema">2 OZ · ±10% · 25–30 S</span>
-          <span class="tag">450 ML RESERVOIR</span>
-        </div>
-      </div>
-      <figure class="hero-fig">
-        <div class="frame brk">
-          <img src="assets/renders/f360-r6-hero.jpg" alt="Raytraced Fusion 360 render of the Sip Happens espresso machine — rear three-quarter view showing the worm gear, linkage arms and actuation handle">
-          <figcaption><b>FIG.01</b><span>RENDERED CAD · FUSION 360</span></figcaption>
-        </div>
-      </figure>
-    </div>
-  </div>
-</section>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+        Menu
+      </button>
 
-<!-- ============ STATS ============ -->
-<section>
-  <div class="wrap">
-    <div class="stats stagger" data-stagger>
-      <div class="stat brk">
-        <div class="v">9<small> BAR</small></div>
-        <div class="l">Extraction Pressure</div>
-        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div>
-      </div>
-      <div class="stat">
-        <div class="v">120<small> : 1</small></div>
-        <div class="l">Mechanical Advantage</div>
-        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div>
-      </div>
-      <div class="stat crema">
-        <div class="v">25–30<small> SEC</small></div>
-        <div class="l">Shot Time · 2 OZ ±10%</div>
-        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div>
-      </div>
-      <div class="stat">
-        <div class="v">~10<small> LBF</small></div>
-        <div class="l">User Actuation Force</div>
-        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DARK HUD: THE MACHINE ============ -->
-<section class="hud" id="machine">
-  <div class="wrap">
-    <div class="eyebrow" data-reveal><span class="live-dot"></span>SYSTEM READOUT <span class="sep">//</span> BUILD 01</div>
-    <h2 data-reveal>HAND POWER. <span class="accent">INDUSTRY PRESSURE.</span></h2>
-    <div class="hud-grid">
-      <div class="panel brk" data-reveal="left">
-        <div class="p-head"><b>FIG.02 — LINKAGE + PISTON SUBASSEMBLY</b><span>RENDERED</span></div>
-        <img src="assets/renders/f360-r3-fig02.jpg" alt="Rendered CAD view of the Sip Happens espresso machine showing the actuation handle, linkage arms, worm gear and piston">
-        <div class="fig-cap">CRANK → WORM GEAR → LINKAGE → PISTON · <b>30:1 + 3:1 + 4:1</b></div>
-        <div class="specs">
-          <div class="spec"><div class="k">Frame</div><div class="val"><span class="i">304 SS</span> · 1/8 IN · LASER CUT + TIG/LASER WELD</div></div>
-          <div class="spec"><div class="k">Brew Chamber</div><div class="val"><span class="i">316 SS</span> · THIN-WALL PV · AIR RELIEF VALVE</div></div>
-          <div class="spec"><div class="k">Drive</div><div class="val">STEEL WORM GEAR · <span class="i">30:1</span> REDUCTION</div></div>
-          <div class="spec"><div class="k">Mount</div><div class="val">OVER-CENTER CLAMP · <span class="c">RAPID DISASSEMBLY</span></div></div>
-          <div class="spec"><div class="k">Seal</div><div class="val">43×5 MM O-RING · <span class="i">2.3% STRETCH</span></div></div>
-          <div class="spec"><div class="k">Footprint</div><div class="val">12 × 9 × 15 IN · <span class="c">~14 LB DRY</span></div></div>
-          <div class="spec"><div class="k">Power</div><div class="val">120V/10A · 754W COIL · 24V DC + 5V LOGIC</div></div>
-        </div>
-      </div>
-      <div class="panel" data-reveal="right">
-        <div class="p-head"><b>EXTRACTION PRESSURE</b><span>TARGET 9.0</span></div>
-        <div class="gauge">
-          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on peak"></i><i></i>
-        </div>
-        <div class="readout">
-          <div class="big">9.0<small> BAR</small></div>
-          <div class="unit">≈ 130 PSI</div>
-        </div>
-        <div class="scale"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span></div>
-        <div class="cup-zone">
-          <svg width="120" height="110" viewBox="0 0 120 110" aria-hidden="true">
-            <path class="steam s1" d="M45 26 C 42 18, 48 14, 45 6"/>
-            <path class="steam s2" d="M60 24 C 57 15, 63 11, 60 2"/>
-            <path class="steam s3" d="M75 26 C 72 18, 78 14, 75 6"/>
-            <path class="cup" d="M30 38 C 48 33, 72 33, 90 38 L 86 84 C 85 92, 78 96, 60 96 C 42 96, 35 92, 34 84 Z"/>
-            <path class="cup" d="M90 44 C 106 43, 106 66, 88 68"/>
-            <path class="crema-arc" d="M36 40 C 50 36, 70 36, 84 40"/>
-          </svg>
-          <div class="cup-cap">DOUBLE SHOT · <b>60 ML</b> · 14–18 G DOSE</div>
-        </div>
-        <div class="specs">
-          <div class="spec"><div class="k">Brew Temp</div><div class="val"><span class="c">96°C / 205°F</span></div></div>
-          <div class="spec"><div class="k">Reservoir</div><div class="val">450 ML · <span class="i">~10 SHOTS</span></div></div>
-          <div class="spec"><div class="k">Pump</div><div class="val">PERISTALTIC + NEMA STEPPER</div></div>
-          <div class="spec"><div class="k">Piston Force</div><div class="val">~<span class="i">500 LBF</span> AT 9 BAR</div></div>
-          <div class="spec"><div class="k">Budget</div><div class="val">$1,335.81 · <span class="c">ALL PARTS SOURCED</span></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="panel testplan" data-reveal>
-      <div class="p-head"><b>TEST PLAN</b><span>WEEKS 6 → 16</span></div>
-      <div class="tp-grid">
-        <div class="tp"><span class="w">W06</span><span class="t">Static leak integrity of chamber, O-rings, fittings, gauge + valve ports</span></div>
-        <div class="tp"><span class="w">W07</span><span class="t">Low-pressure seal performance — no major pressure loss</span></div>
-        <div class="tp"><span class="w">W08</span><span class="t">Linkage motion under light load — no binding or deformation</span></div>
-        <div class="tp"><span class="w">W09</span><span class="t">Lever actuation force ≈ <b>10 lbf</b> under operating resistance</span></div>
-        <div class="tp"><span class="w">W10</span><span class="t">Pump flow rate — 450 mL supports ~10 single-shot cycles</span></div>
-        <div class="tp"><span class="w">W11</span><span class="t">Heating coil outlet temp within <b>190–205°F</b></span></div>
-        <div class="tp"><span class="w">W12</span><span class="t">Heating repeatability over repeated cycles</span></div>
-        <div class="tp"><span class="w">W13</span><span class="t">Pressure generation — chamber reaches <b>9 bar</b></span></div>
-        <div class="tp hot"><span class="w">W14–16</span><span class="t">Full extraction validation — <b>2 oz ±10% in 25–30 s</b>, repeated, all specs simultaneously</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROCESS ============ -->
-<section class="process">
-  <div class="wrap">
-    <div class="eyebrow" data-reveal><span class="live-dot"></span>SHOT SEQUENCE <span class="sep">//</span> 3 STAGES</div>
-    <h2 data-reveal>FROM TANK TO <span class="accent">CREMA</span></h2>
-    <div class="steps stagger" data-stagger>
-      <div class="step brk">
-        <div class="n"><b>01</b> / PUMP</div>
-        <h3>RESERVOIR <span class="i">→ COIL</span></h3>
-        <p>Water is drawn from the <strong>450 mL reservoir</strong> by a peristaltic pump with NEMA stepper metering, then pushed through the inline heating coil. A push-button start gives each shot a <strong>repeatable volume</strong>.</p>
-        <div class="foot">450 ML · ~10 SHOTS + WASTE</div>
-      </div>
-      <div class="step">
-        <div class="n"><b>02</b> / HEAT</div>
-        <h3>COIL <span class="i">→ 205°F</span></h3>
-        <p>A resistance wire wrapped around copper tube delivers <strong>754 W</strong> of inline heat, bringing the water to <strong>96°C / 205°F</strong> before it enters the brew chamber — inside the 190–205°F spec band. Turbulent flow (Re &gt; 4000) keeps heating even.</p>
-        <div class="foot">754 W · RE &gt; 4000 TURBULENT</div>
-      </div>
-      <div class="step">
-        <div class="n"><b>03</b> / PULL</div>
-        <h3>CRANK <span class="i">→ 9 BAR</span></h3>
-        <p>The user turns the handle: <strong>30:1 worm + 3:1 + 4:1 levers</strong> multiply ~10 lbf into ~500 lbf at the piston. The piston compresses the 316 SS chamber to <strong>9 bar</strong>, forcing 60 mL through a 58 mm puck in <strong>25–30 seconds</strong>.</p>
-        <div class="foot">120:1 MA · 60 ML ±10%</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ GALLERY ============ -->
-<section class="gallery">
-  <div class="wrap">
-    <div class="eyebrow" data-reveal><span class="live-dot"></span>BUILD EVIDENCE <span class="sep">//</span> BENCH + CAD</div>
-    <h2 data-reveal>FROM BENCH TO <span class="accent">BREW</span></h2>
-    <div class="g-grid stagger" data-stagger>
-      <figure class="g-item">
-        <img src="assets/photos/parts.jpg" alt="Full parts layover — frame, chamber, linkage, worm gear, fittings">
-        <figcaption><b>FIG.03</b><span>PARTS LAYOVER · PRE-ASSEMBLY</span></figcaption>
-      </figure>
-      <figure class="g-item">
-        <img src="assets/photos/clamp.jpg" alt="Over-center clamp and 3D-printed piston components">
-        <figcaption><b>FIG.04</b><span>OVER-CENTER CLAMP · PRINTED PISTON</span></figcaption>
-      </figure>
-      <figure class="g-item g-video">
-        <video src="assets/video/crank-demo.mp4" poster="assets/photos/crank-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Looping muted video of the prototype frame being hand-cranked — the handle drives the linkage and worm gear"></video>
-        <span class="v-badge">LOOP · MUTED</span>
-        <figcaption><b>FIG.05</b><span>ACTUATION DEMO · HANDLE CRANK</span></figcaption>
-      </figure>
-      <figure class="g-item drawing">
-        <img src="assets/photos/drawing-exploded-1.png" alt="Exploded view engineering drawing of the brew assembly">
-        <figcaption><b>FIG.06</b><span>CAD · BREW ASSEMBLY EXPLODED</span></figcaption>
-      </figure>
-      <figure class="g-item g-wide g-video">
-        <video src="assets/video/assembly-demo.mp4" poster="assets/photos/assembly-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Looping muted Fusion 360 animation of the full espresso machine assembly exploding apart and rebuilding"></video>
-        <span class="v-badge">CAD ANIMATION · LOOP · MUTED</span>
-        <figcaption><b>FIG.08</b><span>FUSION 360 · FULL ASSEMBLY EXPLODE → BUILD</span></figcaption>
-      </figure>
-      <figure class="g-item g-wide">
-        <img src="assets/renders/f360-r4.jpg" alt="Raytraced Fusion 360 render — top-down view of the full assembly over a grid floor">
-        <figcaption><b>FIG.09</b><span>RENDERED CAD · TOP-DOWN</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TEAM ============ -->
-<section class="team">
-  <div class="wrap">
-    <div class="eyebrow" data-reveal><span class="live-dot"></span>GROUP 1 · SIP HAPPENS <span class="sep">//</span> 5 ENGINEERS</div>
-    <h2 data-reveal>THE <span class="accent">CREW</span></h2>
-    <p class="lead" data-reveal>Every subsystem has an owner. Each engineer carried one domain end-to-end — from <strong>fundamentals to final analysis</strong> — in the ME 190 senior design report.</p>
-    <div class="tags stagger" data-stagger>
-      <div class="tagcard">
-        <div class="tc-top">
-          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
-          <span class="tc-name">Josua</span>
-        </div>
-        <div class="tc-role">HEATING COIL</div>
-        <div class="tc-note">Josua Albertsson · thermal design, wire sizing</div>
-        <div class="tc-contact"><span class="tc-none">ADD LINK — TBC</span></div>
-      </div>
-      <div class="tagcard">
-        <div class="tc-top">
-          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
-          <span class="tc-name">Westley</span>
-        </div>
-        <div class="tc-role">LINKAGE + FRAME</div>
-        <div class="tc-note">Westley Baird · torsion, buckling, laser cut</div>
-        <div class="tc-contact"><span class="tc-none">ADD LINK — TBC</span></div>
-      </div>
-      <div class="tagcard">
-        <div class="tc-top">
-          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
-          <span class="tc-name">Gabriel</span>
-        </div>
-        <div class="tc-role">BREW CHAMBER</div>
-        <div class="tc-note">Gabriel Camacho · thin-wall pressure vessel</div>
-        <div class="tc-contact"><span class="tc-none">ADD LINK — TBC</span></div>
-      </div>
-      <div class="tagcard">
-        <div class="tc-top">
-          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
-          <span class="tc-name">Joseph</span>
-        </div>
-        <div class="tc-role">ELECTRICAL</div>
-        <div class="tc-note">Joseph Dwyer · 120V/24V systems, pump + logic</div>
-        <div class="tc-contact">
-          <a href="https://yonchers.github.io" target="_blank" rel="noopener">yonchers.github.io ↗</a>
-          <a href="https://yonchers.github.io/downloads/Joseph_Dwyer_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
-          <a href="https://yonchers.github.io/downloads/Joseph_Dwyer_Engineering_Portfolio.pdf" target="_blank" rel="noopener">Portfolio Deck ↗</a>
-        </div>
-      </div>
-      <div class="tagcard">
-        <div class="tc-top">
-          <img class="tc-mug" src="assets/brand/sip-happens-logo-transparent.png" alt="Sip Happens mug logo">
-          <span class="tc-name">Alexis</span>
-        </div>
-        <div class="tc-role">SEALS + BUCKLING</div>
-        <div class="tc-note">Alexis Phipps · O-ring sizing, piston linkage</div>
-        <div class="tc-contact"><span class="tc-none">ADD LINK — TBC</span></div>
-      </div>
-    </div>
-    <figure class="crew-fig" data-reveal>
-      <div class="frame brk">
-        <img src="assets/photos/crew.jpg" alt="Team Sip Happens — the full Group 1 crew on poster day">
-        <figcaption><b>FIG.07</b><span>POSTER DAY · SPRING 2026</span></figcaption>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ PHASE ROADMAP: ME 190 → ME 191 ============ -->
-<section class="phase" id="phase">
-  <div class="wrap">
-    <div class="eyebrow" data-reveal><span class="live-dot"></span>CAPSTONE ROADMAP <span class="sep">//</span> TWO SEMESTERS</div>
-    <h2 data-reveal>ME 190 <span class="accent">→ ME 191</span></h2>
-    <div class="rail">
-      <div class="phase-card" data-reveal="left">
-        <span class="dot"></span>
-        <div class="ph-k"><b>PHASE 01</b> · SPRING 2026 · COMPLETE</div>
-        <h3>ME 190 — DESIGN</h3>
-        <p>Concept through validated prototype. Every subsystem sized, drawn, built, and tested to spec on the bench.</p>
-        <ul>
-          <li><b>Full design package</b> — 30+ drawings, BOM, electrical schematic</li>
-          <li><b>Bench validation</b> — 11-week test plan W06 → W16 executed</li>
-          <li><b>Target achieved</b> — 9 bar · 2 oz ±10% · 25–30 s extraction</li>
-          <li><b>Documented</b> — ME 190 final report + poster presented</li>
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#specs">Specs</a></li>
+          <li><a href="#fabrication">Build &amp; CAD</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#documentation">Docs</a></li>
         </ul>
-        <span class="ph-status">✓ COMPLETE</span>
-      </div>
-      <div class="phase-card next" data-reveal="right">
-        <span class="dot"></span>
-        <div class="ph-k"><b>PHASE 02</b> · FALL 2026 · IN PROGRESS</div>
-        <h3>ME 191 — MANUFACTURE + DEMONSTRATION</h3>
-        <p>From bench prototype to production build: repeatable manufacturing of the machine, followed by a public demonstration of full espresso operation.</p>
-        <ul>
-          <li><b>Production parts</b> — laser-cut + CNC fabricated by sponsor <b>SendCutSend</b></li>
-          <li><b>Live prototype</b> — instrumented build pulling real shots with <b>data collection</b></li>
-          <li><b>Demonstration</b> — public pull of industry-spec double shots</li>
-          <li><b>Documentation</b> — ME 191 manufacturing + data report</li>
-        </ul>
-        <span class="ph-status">▶ NEXT PHASE</span>
-      </div>
+      </nav>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- ============ SPONSOR: SENDCUTSEND (featured) ============ -->
-<section class="sponsor" id="sponsor">
-  <div class="wrap">
-    <div class="eyebrow" data-reveal><span class="live-dot"></span>MANUFACTURING SPONSOR <span class="sep">//</span> SOLE SPONSOR TO DATE</div>
-    <h2 data-reveal>POWERED BY <span class="accent">SPONSORSHIP</span></h2>
-    <p class="lead" data-reveal>SendCutSend is the <strong>first company to back Sip Happens</strong> — and the sole manufacturing sponsor on the build. Their $750 grant covers the laser-cutting, CNC machining, bending, and finishing of our production parts, plus a full box of team merch to send us into the fall ready to demo. They're the first name on this page. <strong>The next one could be yours.</strong></p>
-    <div class="scs-card" data-reveal>
-      <div class="scs-top">
+  <main id="main-content">
+    <!-- ==================== 1. HERO & KEY METRICS ==================== -->
+    <section class="hero grid-bg" id="top">
+      <div class="wrap hero-grid">
         <div>
-          <img class="scs-logo" src="assets/brand/scs-horiz.svg" alt="Powered by SendCutSend — horizontal logo">
-          <p class="scs-desc">From the 1/8 in 304 stainless frame plates laser-cut for the ME 190 prototype to the ME 191 production run, SendCutSend has machined our sheet-metal subsystem to industry spec. Their precision, small-batch flexibility, and fast lead times are what let a student team build like a shop floor.</p>
-        </div>
-        <div class="scs-stats">
-          <div class="scs-stat">
-            <span class="n red">$750</span>
-            <span class="l">Manufacturing grant toward production parts</span>
+          <div class="eyebrow">CSU Sacramento · Dept. of Mechanical Engineering</div>
+          <h1>Sip Happens</h1>
+          <div class="hero-subtitle">Hybrid Hand-Actuated Espresso Machine</div>
+          <p class="hero-copy">
+            A lever-driven espresso machine that converts <strong>~10 lbf of hand force into ~500 lbf at the piston</strong> through a <strong>120:1 worm-and-linkage drive</strong> — pulling industry-standard <strong>9 bar</strong> double shots through a <strong>58 mm portafilter</strong>, paired with an inline <strong>754 W heating coil</strong> regulated to 190–205°F.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#how-it-works">Explore Mechanism</a>
+            <a class="btn btn-secondary" href="#documentation">View Final Report &amp; Docs</a>
           </div>
-          <div class="scs-thanks">
-            <span class="t">THANK YOU</span>
-            <span class="l">For your support</span>
+          <div class="hero-tags" aria-label="Project highlights">
+            <span class="chip accent">ME 190 · Group 1 · Spring 2026</span>
+            <span class="chip">58 mm Portafilter</span>
+            <span class="chip">304 / 316 Stainless</span>
+            <span class="chip">450 mL Reservoir</span>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <div class="hero-stage">
+            <img id="heroRenderImg" src="assets/renders/f360-r6-hero.jpg" alt="Raytraced Fusion 360 CAD render of the Sip Happens hybrid hand-actuated espresso machine showing the rear three-quarter view, worm gear drive, linkage arms, and actuation handle" width="1151" height="863">
+          </div>
+          <div class="hero-views" role="group" aria-label="Switch CAD render angle">
+            <button type="button" class="view-btn" data-src="assets/renders/f360-r6-hero.jpg" data-fig="FIG. 01" data-cap="Fusion 360 · Rear 3/4 Assembly" data-alt="Raytraced Fusion 360 CAD render of the Sip Happens hybrid hand-actuated espresso machine showing the rear three-quarter view, worm gear drive, linkage arms, and actuation handle" aria-pressed="true">Rear 3/4</button>
+            <button type="button" class="view-btn" data-src="assets/renders/f360-r3-fig02.jpg" data-fig="FIG. 02" data-cap="Fusion 360 · Linkage &amp; Piston" data-alt="Fusion 360 CAD render of the Sip Happens actuation handle, linkage arms, steel worm gear, and piston assembly" aria-pressed="false">Linkage &amp; Piston</button>
+            <button type="button" class="view-btn" data-src="assets/renders/f360-r1-fig02.jpg" data-fig="FIG. 03" data-cap="Fusion 360 · Frame &amp; Portafilter" data-alt="Fusion 360 CAD render showing the 304 stainless steel frame and 58 mm portafilter mount" aria-pressed="false">Frame View</button>
+          </div>
+          <figcaption class="media-cap">
+            <b id="heroFig">FIG. 01</b>
+            <span id="heroCap">Fusion 360 · Rear 3/4 Assembly</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="metrics-strip grid-bg" aria-label="Key performance targets">
+      <div class="wrap metrics-grid">
+        <div class="metric-card reveal">
+          <div class="metric-val">9<small>BAR</small></div>
+          <div class="metric-label">Extraction Pressure</div>
+          <p class="metric-sub">≈ 130 psi at the 58 mm puck</p>
+        </div>
+        <div class="metric-card reveal">
+          <div class="metric-val">120<small>: 1</small></div>
+          <div class="metric-label">Mechanical Advantage</div>
+          <p class="metric-sub">30:1 worm gear + 3:1 &amp; 4:1 levers</p>
+        </div>
+        <div class="metric-card reveal">
+          <div class="metric-val">25–30<small>S</small></div>
+          <div class="metric-label">Shot Extraction Window</div>
+          <p class="metric-sub">2 oz (60 mL) ±10% double shot</p>
+        </div>
+        <div class="metric-card reveal">
+          <div class="metric-val">~10<small>LBF</small></div>
+          <div class="metric-label">Hand Actuation Force</div>
+          <p class="metric-sub">Multiplied to ~500 lbf piston force</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PROBLEM, GOALS & HOW IT WORKS ==================== -->
+    <section class="how-section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Design Intent &amp; Architecture</div>
+          <h2>Hand Power Meets <span>Thermal Precision</span></h2>
+          <p>Traditional manual lever machines demand high user effort and struggle with thermal stability, while fully electric machines abstract away tactile extraction control.</p>
+        </div>
+
+        <div class="goals-grid">
+          <article class="goal-box reveal">
+            <h3>The Engineering Problem</h3>
+            <p>Pulling true 9 bar espresso through a 58 mm portafilter requires roughly <strong>500 lbf</strong> on the brew piston. Achieving that directly by hand is fatiguing, while keeping water inside the <strong>190–205°F</strong> extraction band requires controlled heating and repeatable dosing.</p>
+          </article>
+          <article class="goal-box reveal">
+            <h3>The Hybrid Solution</h3>
+            <p>Sip Happens separates <strong>water metering &amp; heating</strong> (a stepper-driven peristaltic pump and 754 W inline copper coil) from <strong>pressure generation</strong> (a 120:1 manual worm-and-linkage drivetrain) — pairing effortless tactile control with repeatable thermal performance.</p>
+          </article>
+        </div>
+
+        <!-- 5-Node End-to-End Flow Schematic -->
+        <div class="schematic-card reveal">
+          <div class="schematic-head">
+            <h3>System Flow Architecture</h3>
+            <span class="chip accent">Reservoir → Coil → 316 SS Chamber → 58 mm Puck</span>
+          </div>
+          <div class="flow-steps">
+            <div class="flow-node">
+              <div>
+                <div class="fn-id">01 // Supply</div>
+                <h4>Reservoir</h4>
+                <p>Stores brew water for ~10 single-shot cycles plus purge waste.</p>
+              </div>
+              <div class="fn-spec">450 mL Capacity</div>
+            </div>
+            <div class="flow-node">
+              <div>
+                <div class="fn-id">02 // Meter</div>
+                <h4>Peristaltic Pump</h4>
+                <p>NEMA stepper motor meters repeatable shot volume on push-button start.</p>
+              </div>
+              <div class="fn-spec">24V DC + 5V Logic</div>
+            </div>
+            <div class="flow-node">
+              <div>
+                <div class="fn-id">03 // Heat</div>
+                <h4>Inline Copper Coil</h4>
+                <p>Resistance wire heats water under turbulent flow (Re &gt; 4000).</p>
+              </div>
+              <div class="fn-spec">754 W · 190–205°F</div>
+            </div>
+            <div class="flow-node">
+              <div>
+                <div class="fn-id">04 // Pressurize</div>
+                <h4>316 SS Chamber</h4>
+                <p>Thin-wall pressure vessel sealed with 43×5 mm O-ring &amp; air relief.</p>
+              </div>
+              <div class="fn-spec">120:1 MA → 9 Bar</div>
+            </div>
+            <div class="flow-node">
+              <div>
+                <div class="fn-id">05 // Extract</div>
+                <h4>58 mm Portafilter</h4>
+                <p>Pulls 2 oz (60 mL) ±10% double shot from a 14–18 g coffee dose.</p>
+              </div>
+              <div class="fn-spec">25–30 s Shot Time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Drivetrain & Pressure Gauge Simulator -->
+        <div class="sim-card reveal" aria-labelledby="simTitle">
+          <div>
+            <div class="eyebrow" style="color: var(--copper-bright);">Interactive Drivetrain Explorer</div>
+            <h3 id="simTitle">Hand Crank → 9 Bar Extraction</h3>
+            <p>Adjust hand actuation force on the crank handle or select a stage preset to inspect how the <strong>30:1 steel worm gear</strong> and <strong>3:1 + 4:1 linkage arms</strong> amplify force at the piston.</p>
+
+            <div class="sim-controls">
+              <div class="slider-wrap">
+                <div class="slider-head">
+                  <label for="forceSlider">Hand Input Force</label>
+                  <strong id="sliderVal">10.0 lbf</strong>
+                </div>
+                <input class="force-slider" id="forceSlider" type="range" min="0" max="12" step="0.5" value="10">
+              </div>
+
+              <div class="sim-presets" role="group" aria-label="Drivetrain load presets">
+                <button type="button" class="sim-btn" data-force="3.3" aria-pressed="false">Pre-Infusion (3 bar)</button>
+                <button type="button" class="sim-btn" data-force="10" aria-pressed="true">Target Pull (9 bar)</button>
+                <button type="button" class="sim-btn" data-force="12" aria-pressed="false">Max Slider (10.8 bar)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-visual" aria-live="polite">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 220 125" aria-hidden="true">
+                <!-- Background arc (0 to 12 bar) -->
+                <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#3A3029" stroke-width="14" stroke-linecap="round"/>
+                <!-- Target 8-10 bar zone highlight -->
+                <path d="M 155 32 A 90 90 0 0 1 188 65" fill="none" stroke="rgba(216,137,63,0.35)" stroke-width="14"/>
+                <!-- Dynamic active arc -->
+                <path id="gaugeArc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#D8893F" stroke-width="14" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="70.7"/>
+                <text x="110" y="92" text-anchor="middle" fill="#F6F1EA" font-family="Oswald, sans-serif" font-size="34" font-weight="700" id="gaugeText">9.0 BAR</text>
+                <text x="110" y="112" text-anchor="middle" fill="#BFB5AA" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5" id="gaugeSub">≈ 130 PSI · TARGET ZONE</text>
+              </svg>
+            </div>
+            <div class="sim-readouts">
+              <div class="sr-box"><span>Hand Force</span><strong id="outHand">~10.0 lbf</strong></div>
+              <div class="sr-box"><span>Drivetrain MA</span><strong>120 : 1</strong></div>
+              <div class="sr-box"><span>Piston Force</span><strong id="outPiston">~500 lbf</strong></div>
+              <div class="sr-box"><span>Chamber PSI</span><strong id="outPsi">~130 psi</strong></div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="scs-parts">
-        <span class="tag hot">LASER CUTTING · 304 SS</span>
-        <span class="tag">CNC MACHINING</span>
-        <span class="tag">BENDING + FORMING</span>
-        <span class="tag">HARDWARE INSERTION</span>
-        <span class="tag">TUMBLING + DEBURRING</span>
-      </div>
-    </div>
-  </div>
-  <div class="scs-cta" data-reveal>
-    <img class="scs-logo" src="assets/brand/scs-horiz-white.svg" alt="Powered by SendCutSend — white logo">
-    <div class="wrap">
-      <div>
-        <div class="ct-k">// SPONSOR THE BUILD</div>
-        <h3>YOUR NAME <span class="accent">BELONGS HERE</span></h3>
-        <p>SendCutSend is the first name on this page — and right now, the only one. The ME 191 production run, the instrumented data-collection prototype, and the public demonstration are still ahead of us. The next sponsor gets a featured block on this site, recognition at the demo, and a team that will pull an industry-spec double shot in front of you to prove the machine works.</p>
-        <div class="scs-note">
-          <span>SIP HAPPENS · GROUP 1 · ME 190/191 · CSU SACRAMENTO</span>
-          <a href="https://sendcutsend.com/brand-assets/" target="_blank" rel="noopener">SENDCUTSEND BRAND ASSETS ↗</a>
+    </section>
+
+    <!-- ==================== 3. SPECIFICATIONS & VALIDATION (DARK ZONE) ==================== -->
+    <section class="dark-zone" id="specs">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Engineering Specifications</div>
+          <h2>Built for <span>9 Bar</span> on the Bench</h2>
+          <p>Every subsystem was sized from first principles, modeled in Fusion 360, and validated across an 11-week bench test plan.</p>
+        </div>
+
+        <div class="specs-layout">
+          <div class="dark-panel reveal">
+            <div class="panel-head">
+              <b>FIG. 02 — Linkage &amp; Piston Subassembly</b>
+              <span>Fusion 360 Render</span>
+            </div>
+            <img src="assets/renders/f360-r3-fig02.jpg" alt="Fusion 360 CAD render of the Sip Happens actuation handle, linkage arms, steel worm gear, and piston assembly" width="1151" height="863">
+          </div>
+
+          <div class="dark-panel reveal">
+            <div class="spec-tabs" role="tablist" aria-label="Specification categories">
+              <button type="button" class="spec-tab" role="tab" id="tab-mech" aria-controls="panel-mech" aria-selected="true">Mechanical</button>
+              <button type="button" class="spec-tab" role="tab" id="tab-therm" aria-controls="panel-therm" aria-selected="false">Thermal &amp; Elec</button>
+              <button type="button" class="spec-tab" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false">Test Plan (W06–16)</button>
+            </div>
+
+            <div class="spec-tabpanel" role="tabpanel" id="panel-mech" aria-labelledby="tab-mech">
+              <dl class="spec-list">
+                <div class="spec-item"><dt>Frame</dt><dd><strong>304 Stainless Steel</strong> · 1/8 in plate · Laser cut + TIG/laser welded</dd></div>
+                <div class="spec-item"><dt>Brew Chamber</dt><dd><strong>316 Stainless Steel</strong> · Thin-wall pressure vessel · Air relief valve</dd></div>
+                <div class="spec-item"><dt>Drivetrain</dt><dd>Steel worm gear (<strong>30:1</strong>) + compound linkage (<strong>3:1 &amp; 4:1</strong>)</dd></div>
+                <div class="spec-item"><dt>Mount &amp; Seal</dt><dd>Over-center clamp (rapid disassembly) · <strong>43×5 mm O-ring</strong> (2.3% stretch)</dd></div>
+                <div class="spec-item"><dt>Footprint</dt><dd>12 × 9 × 15 in · <strong>~14 lb</strong> dry weight</dd></div>
+                <div class="spec-item"><dt>Portafilter</dt><dd><strong>58 mm</strong> commercial standard · 14–18 g dose</dd></div>
+              </dl>
+            </div>
+
+            <div class="spec-tabpanel" role="tabpanel" id="panel-therm" aria-labelledby="tab-therm" hidden>
+              <dl class="spec-list">
+                <div class="spec-item"><dt>Heating Coil</dt><dd><strong>754 W</strong> resistance wire wrapped on copper tube · Re &gt; 4000 turbulent flow</dd></div>
+                <div class="spec-item"><dt>Brew Temp</dt><dd><strong>96°C / 205°F</strong> target (190–205°F spec band)</dd></div>
+                <div class="spec-item"><dt>Power &amp; Logic</dt><dd>120V / 10A AC mains · <strong>24V DC + 5V logic</strong></dd></div>
+                <div class="spec-item"><dt>Pump &amp; Tank</dt><dd>Peristaltic pump + NEMA stepper · <strong>450 mL</strong> reservoir (~10 shots)</dd></div>
+                <div class="spec-item"><dt>Extraction</dt><dd><strong>9 bar</strong> (~130 psi) · 2 oz (60 mL) ±10% in 25–30 s</dd></div>
+                <div class="spec-item"><dt>Budget</dt><dd><strong>$1,335.81</strong> total prototype BOM · All parts sourced</dd></div>
+              </dl>
+            </div>
+
+            <div class="spec-tabpanel" role="tabpanel" id="panel-test" aria-labelledby="tab-test" hidden>
+              <ol class="tp-list">
+                <li><span class="tp-week">W06</span><span>Static leak integrity of chamber, O-rings, fittings, gauge, and valve ports</span></li>
+                <li><span class="tp-week">W07</span><span>Low-pressure seal performance — verify no major pressure loss</span></li>
+                <li><span class="tp-week">W08</span><span>Linkage motion under light load — no binding or deformation</span></li>
+                <li><span class="tp-week">W09</span><span>Lever actuation force ≈ <strong>10 lbf</strong> under operating resistance</span></li>
+                <li><span class="tp-week">W10</span><span>Pump flow rate — 450 mL supports ~10 single-shot cycles</span></li>
+                <li><span class="tp-week">W11</span><span>Heating coil outlet temperature within <strong>190–205°F</strong></span></li>
+                <li><span class="tp-week">W12</span><span>Heating repeatability over repeated brew cycles</span></li>
+                <li><span class="tp-week">W13</span><span>Pressure generation — brew chamber reaches <strong>9 bar</strong></span></li>
+                <li class="tp-final"><span class="tp-week">W14–16</span><span>Full extraction validation — <strong>2 oz ±10% in 25–30 s</strong>, repeated, all specs simultaneously</span></li>
+              </ol>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="scs-contact">
-        <a class="scs-mail" href="mailto:jdwyer@csus.edu">jdwyer@csus.edu</a>
-        <div class="sub">CONTACT POINT · SPONSORSHIP INQUIRIES</div>
+    </section>
+
+    <!-- ==================== 4. DESIGN & FABRICATION GALLERY ==================== -->
+    <section class="gallery-section grid-bg" id="fabrication">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Design &amp; Fabrication</div>
+          <h2>From CAD to <span>Shop Bench</span></h2>
+          <p>Click any photo, engineering drawing, or Fusion 360 render to inspect it in full-screen lightbox view.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter gallery items">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (9)</button>
+          <button type="button" class="filter-btn" data-filter="bench" aria-pressed="false">Bench Photos (3)</button>
+          <button type="button" class="filter-btn" data-filter="drawings" aria-pressed="false">Engineering Drawings (2)</button>
+          <button type="button" class="filter-btn" data-filter="renders" aria-pressed="false">CAD Renders (4)</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <figure class="gal-card reveal" data-cat="bench">
+            <button type="button" class="gal-trigger" data-lb-src="assets/photos/parts.jpg" data-lb-fig="FIG. 03" data-lb-cap="Pre-assembly parts layover: 304 SS frame plates, brew chamber, linkage arms, worm gear, and fittings.">
+              <img src="assets/photos/parts.jpg" alt="Pre-assembly parts layover showing laser-cut stainless frame plates, brew chamber, linkage arms, worm gear, and fittings" loading="lazy">
+            </button>
+            <figcaption class="media-cap"><b>FIG. 03</b><span>Parts Layover · Pre-Assembly</span></figcaption>
+          </figure>
+
+          <figure class="gal-card reveal" data-cat="bench">
+            <button type="button" class="gal-trigger" data-lb-src="assets/photos/clamp.jpg" data-lb-fig="FIG. 04" data-lb-cap="Over-center clamp mechanism for rapid disassembly alongside 3D-printed piston components.">
+              <img src="assets/photos/clamp.jpg" alt="Over-center clamp mechanism and 3D-printed piston components on the workbench" loading="lazy">
+            </button>
+            <figcaption class="media-cap"><b>FIG. 04</b><span>Over-Center Clamp · Printed Piston</span></figcaption>
+          </figure>
+
+          <figure class="gal-card reveal" data-cat="bench">
+            <button type="button" class="gal-trigger" data-lb-src="assets/photos/linkage.jpg" data-lb-fig="FIG. 05" data-lb-cap="Bench fit-up of the assembled mechanical linkage and drive hardware.">
+              <img src="assets/photos/linkage.jpg" alt="Close-up bench photo of the assembled mechanical linkage and drive hardware" loading="lazy">
+            </button>
+            <figcaption class="media-cap"><b>FIG. 05</b><span>Linkage Subassembly · Bench Fit-Up</span></figcaption>
+          </figure>
+
+          <figure class="gal-card drawing reveal" data-cat="drawings">
+            <button type="button" class="gal-trigger" data-lb-src="assets/photos/drawing-exploded-1.png" data-lb-fig="FIG. 06" data-lb-cap="Exploded view engineering drawing of the Sip Happens brew assembly.">
+              <img src="assets/photos/drawing-exploded-1.png" alt="Exploded view engineering drawing of the Sip Happens brew assembly" loading="lazy">
+            </button>
+            <figcaption class="media-cap"><b>FIG. 06</b><span>Engineering Drawing · Brew Assembly Exploded</span></figcaption>
+          </figure>
+
+          <figure class="gal-card drawing reveal" data-cat="drawings">
+            <button type="button" class="gal-trigger" data-lb-src="assets/photos/drawing-assembly-1.png" data-lb-fig="FIG. 07" data-lb-cap="Orthographic assembly engineering drawing with overall dimensions (12 × 9 × 15 in).">
+              <img src="assets/photos/drawing-assembly-1.png" alt="Orthographic assembly engineering drawing with overall dimensions of the espresso machine" loading="lazy">
+            </button>
+            <figcaption class="media-cap"><b>FIG. 07</b><span>Engineering Drawing · Full Assembly</span></figcaption>
+          </figure>
+
+          <figure class="gal-card wide reveal" data-cat="renders">
+            <button type="button" class="gal-trigger" data-lb-src="assets/renders/f360-r7.jpg" data-lb-fig="FIG. 08" data-lb-cap="Fusion 360 raytraced CAD render highlighting the stainless frame and portafilter mount.">
+              <img src="assets/renders/f360-r7.jpg" alt="Fusion 360 raytraced CAD render of the Sip Happens machine highlighting the stainless frame and portafilter mount" width="2560" height="863" loading="lazy">
+            </button>
+            <figcaption class="media-cap"><b>FIG. 08</b><span>Fusion 360 Render · Front Quarter</span></figcaption>
+          </figure>
+
+          <figure class="gal-card wide reveal" data-cat="renders">
+            <button type="button" class="gal-trigger" data-lb-src="assets/renders/f360-r4.jpg" data-lb-fig="FIG. 09" data-lb-cap="Top-down raytraced Fusion 360 render of the full Sip Happens assembly.">
+              <img src="assets/renders/f360-r4.jpg" alt="Top-down raytraced Fusion 360 CAD render of the full Sip Happens espresso machine assembly" width="2560" height="863" loading="lazy">
+            </button>
+            <figcaption class="media-cap"><b>FIG. 09</b><span>Fusion 360 Render · Top-Down Assembly</span></figcaption>
+          </figure>
+
+          <figure class="gal-card wide reveal" data-cat="renders">
+            <button type="button" class="gal-trigger" data-lb-src="assets/renders/f360-r2.jpg" data-lb-fig="FIG. 10" data-lb-cap="Fusion 360 side elevation render showing linkage geometry and reservoir integration.">
+              <img src="assets/renders/f360-r2.jpg" alt="Fusion 360 side elevation render showing linkage geometry and reservoir integration" width="2560" height="863" loading="lazy">
+            </button>
+            <figcaption class="media-cap"><b>FIG. 10</b><span>Fusion 360 Render · Side Elevation</span></figcaption>
+          </figure>
+
+          <figure class="gal-card wide reveal" data-cat="renders">
+            <button type="button" class="gal-trigger" data-lb-src="assets/renders/f360-r5.jpg" data-lb-fig="FIG. 11" data-lb-cap="Fusion 360 render showing the internal brew chamber and drivetrain layout.">
+              <img src="assets/renders/f360-r5.jpg" alt="Fusion 360 render showing the internal brew chamber and drivetrain layout" width="2560" height="863" loading="lazy">
+            </button>
+            <figcaption class="media-cap"><b>FIG. 11</b><span>Fusion 360 Render · Drivetrain Detail</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DEMONSTRATION VIDEOS ==================== -->
+    <section class="demo-section" id="demo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Motion &amp; Kinematics</div>
+          <h2>Mechanism <span>Demonstrations</span></h2>
+          <p>Bench actuation of the hand-crank prototype alongside the Fusion 360 exploded-to-assembled animation, with playback speed controls.</p>
+        </div>
+
+        <div class="demo-grid">
+          <article class="demo-card reveal">
+            <video id="vidCrank" controls muted loop playsinline preload="metadata" poster="assets/photos/crank-poster.jpg" aria-label="Prototype frame hand-crank actuation demonstration">
+              <source src="assets/video/crank-demo.mp4" type="video/mp4">
+            </video>
+            <div class="demo-bar">
+              <span class="eyebrow" style="font-size: 10px;">Bench Prototype</span>
+              <div class="speed-group" role="group" aria-label="Crank video playback speed">
+                <button type="button" class="speed-btn" data-target="vidCrank" data-rate="0.5" aria-pressed="false">0.5×</button>
+                <button type="button" class="speed-btn" data-target="vidCrank" data-rate="1" aria-pressed="true">1×</button>
+                <button type="button" class="speed-btn" data-target="vidCrank" data-rate="1.5" aria-pressed="false">1.5×</button>
+              </div>
+            </div>
+            <h3>Handle Crank Actuation</h3>
+            <p>Bench prototype frame demonstrating smooth hand-crank rotation driving the 30:1 worm gear and compound linkage arms without binding.</p>
+          </article>
+
+          <article class="demo-card reveal">
+            <video id="vidAssembly" controls muted loop playsinline preload="metadata" poster="assets/photos/assembly-poster.jpg" aria-label="Fusion 360 full machine assembly explode and rebuild animation">
+              <source src="assets/video/assembly-demo.mp4" type="video/mp4">
+            </video>
+            <div class="demo-bar">
+              <span class="eyebrow" style="font-size: 10px;">CAD Kinematics</span>
+              <div class="speed-group" role="group" aria-label="Assembly video playback speed">
+                <button type="button" class="speed-btn" data-target="vidAssembly" data-rate="0.5" aria-pressed="false">0.5×</button>
+                <button type="button" class="speed-btn" data-target="vidAssembly" data-rate="1" aria-pressed="true">1×</button>
+                <button type="button" class="speed-btn" data-target="vidAssembly" data-rate="1.5" aria-pressed="false">1.5×</button>
+              </div>
+            </div>
+            <h3>Full Assembly Explode &amp; Build</h3>
+            <p>Fusion 360 kinematic animation illustrating how the laser-cut frame, brew chamber, worm drivetrain, and electrical housing integrate.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. TEAM, ROADMAP, SPONSOR & DOCS ==================== -->
+    <section class="team-section grid-bg" id="team">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Group 1 · 5 Mechanical Engineers</div>
+          <h2>The <span>Sip Happens</span> Team</h2>
+          <p>Each engineer owned a primary subsystem end-to-end — from first-principles hand calculations to CAD, fabrication, and bench validation.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="member-card reveal">
+            <div>
+              <div class="member-sub">Brew Chamber</div>
+              <h3>Gabriel Camacho</h3>
+              <p class="member-note">Thin-wall 316 SS pressure vessel</p>
+            </div>
+            <div class="member-links">
+              <a href="https://www.linkedin.com/in/gabriel-camacho-b79667233/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            </div>
+          </article>
+
+          <article class="member-card reveal">
+            <div>
+              <div class="member-sub">Linkage + Frame</div>
+              <h3>Westley Baird</h3>
+              <p class="member-note">Torsion, buckling analysis &amp; laser-cut frame</p>
+            </div>
+            <div class="member-links">
+              <a href="https://www.linkedin.com/in/westley-baird/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="downloads/Westley_Baird_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+              <a href="downloads/Westley_Baird_Portfolio.pdf" target="_blank" rel="noopener">Portfolio ↗</a>
+            </div>
+          </article>
+
+          <article class="member-card reveal">
+            <div>
+              <div class="member-sub">Heating Coil</div>
+              <h3>Josua Albertsson</h3>
+              <p class="member-note">Thermal design &amp; resistance wire sizing</p>
+            </div>
+            <div class="member-links">
+              <a href="https://www.linkedin.com/in/josua-albertsson-8631a1213/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            </div>
+          </article>
+
+          <article class="member-card reveal">
+            <div>
+              <div class="member-sub">Electrical</div>
+              <h3>Joseph Dwyer</h3>
+              <p class="member-note">120V/24V systems, peristaltic pump &amp; logic</p>
+            </div>
+            <div class="member-links">
+              <a href="https://www.linkedin.com/in/joseph-dwyer-10a4131ba/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="https://yonchers.github.io" target="_blank" rel="noopener">Portfolio ↗</a>
+              <a href="https://yonchers.github.io/downloads/Joseph_Dwyer_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+              <a href="https://yonchers.github.io/downloads/Joseph_Dwyer_Engineering_Portfolio.pdf" target="_blank" rel="noopener">Deck ↗</a>
+            </div>
+          </article>
+
+          <article class="member-card reveal">
+            <div>
+              <div class="member-sub">Seals + Buckling</div>
+              <h3>Alexis Phipps</h3>
+              <p class="member-note">43×5 mm O-ring sizing &amp; piston linkage</p>
+            </div>
+            <div class="member-links">
+              <a href="https://www.linkedin.com/in/alexis-phipps-118730389/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <figure class="crew-photo reveal">
+          <button type="button" class="gal-trigger" data-lb-src="assets/photos/crew.jpg" data-lb-fig="FIG. 12" data-lb-cap="Team Sip Happens (Group 1) at CSU Sacramento ME 190 Poster Day, Spring 2026.">
+            <img src="assets/photos/crew.jpg" alt="Team Sip Happens Group 1 standing together on ME 190 Poster Day in Spring 2026" width="1400" height="1050" loading="lazy">
+          </button>
+          <figcaption class="media-cap"><b>FIG. 12</b><span>Team Sip Happens · ME 190 Poster Day · Spring 2026</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="roadmap-sponsor" aria-label="Capstone roadmap and sponsorship">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Two-Semester Capstone</div>
+          <h2>ME 190 <span>→ ME 191</span> Roadmap</h2>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="phase-card reveal">
+            <div class="eyebrow">Phase 01 · Spring 2026 · Complete</div>
+            <h3>ME 190 — Design &amp; Validation</h3>
+            <p>Concept through bench-validated prototype with every subsystem sized, drawn, and documented.</p>
+            <ul>
+              <li><strong>Full design package:</strong> 30+ drawings, BOM, and electrical schematic</li>
+              <li><strong>Bench validation:</strong> 11-week test plan (W06 → W16) executed</li>
+              <li><strong>Target achieved:</strong> 9 bar · 2 oz ±10% · 25–30 s extraction</li>
+              <li><strong>Deliverables:</strong> Final report, engineering poster, and deck</li>
+            </ul>
+          </article>
+
+          <article class="phase-card active reveal">
+            <div class="eyebrow">Phase 02 · Fall 2026 · Next Phase</div>
+            <h3>ME 191 — Manufacture &amp; Demo</h3>
+            <p>Transitioning from bench prototype to repeatable production build and live public demonstration.</p>
+            <ul>
+              <li><strong>Production parts:</strong> Laser-cut &amp; CNC fabricated by sponsor SendCutSend</li>
+              <li><strong>Live prototype:</strong> Instrumented build pulling real shots with data logging</li>
+              <li><strong>Demonstration:</strong> Public pull of industry-spec double shots</li>
+              <li><strong>Documentation:</strong> ME 191 manufacturing and test data report</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="sponsor-card reveal">
+          <div>
+            <img class="sponsor-logo" src="assets/brand/scs-horiz.svg" alt="SendCutSend horizontal logo">
+            <p><strong>SendCutSend</strong> is the sole manufacturing sponsor backing Sip Happens to date. From the 1/8 in 304 stainless frame plates on the ME 190 prototype to the ME 191 production run, their precision laser-cutting, CNC machining, bending, and finishing let a student team build to shop-floor tolerances.</p>
+          </div>
+          <div>
+            <div class="sponsor-grant">$700</div>
+            <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); margin-top: 8px;">Manufacturing Grant Toward Production Parts</p>
+            <div class="hero-tags" style="margin-top: 14px;">
+              <span class="chip">Laser Cutting · 304 SS</span>
+              <span class="chip">CNC Machining</span>
+              <span class="chip">Bending &amp; Forming</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sponsor-cta reveal">
+          <div>
+            <img src="assets/brand/scs-horiz-white.svg" alt="SendCutSend white logo">
+            <p>Interested in sponsoring the ME 191 production run and instrumented public demo? Reach out directly to the team's sponsorship contact.</p>
+          </div>
+          <a class="sponsor-mail" href="mailto:jdwyer@csus.edu">jdwyer@csus.edu ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-zone docs-section" id="documentation">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">ME 190 Deliverables</div>
+          <h2>Project <span>Documentation</span></h2>
+          <p>Download the complete ME 190 engineering package — including the 27-page final report with bill of materials, poster, and presentation deck.</p>
+        </div>
+
+        <div class="docs-grid">
+          <article class="doc-card reveal">
+            <div>
+              <div class="doc-idx">01 // Report</div>
+              <h3>Final Report + BOM</h3>
+              <p>Complete ME 190 design report covering concept selection, engineering calculations, bench test plan, and full bill of materials.</p>
+              <div class="doc-meta">27 Pages · PDF</div>
+            </div>
+            <a class="doc-link" href="downloads/ME190_Final_Report_With_BOM.pdf" download>Download Report ↓</a>
+          </article>
+
+          <article class="doc-card reveal">
+            <div>
+              <div class="doc-idx">02 // Poster</div>
+              <h3>Engineering Poster</h3>
+              <p>Single-page visual summary presenting the problem statement, mechanical design, thermal system, and validation results.</p>
+              <div class="doc-meta">1 Page · PDF</div>
+            </div>
+            <a class="doc-link" href="downloads/ME190_Poster.pdf" download>Download Poster ↓</a>
+          </article>
+
+          <article class="doc-card reveal">
+            <div>
+              <div class="doc-idx">03 // Presentation</div>
+              <h3>Final Presentation</h3>
+              <p>20-slide department presentation walking through subsystem architecture, fabrication, and ME 191 manufacturing roadmap.</p>
+              <div class="doc-meta">20 Slides · PDF</div>
+            </div>
+            <a class="doc-link" href="downloads/ME190_Final_Presentation.pdf" download>Download Deck ↓</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>Sip Happens // ME 190 Senior Capstone · CSU Sacramento</div>
+      <div><span>Pulled at 9 Bar</span> · Spring 2026</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <span class="lb-title" id="lbTitle">FIG. 03</span>
+        <button type="button" class="lb-close" id="lbClose">Close (Esc)</button>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <div class="lb-cap">
+        <span id="lbCap"></span>
+        <div class="lb-nav">
+          <button type="button" class="lb-close" id="lbPrev" aria-label="Previous image">← Prev</button>
+          <button type="button" class="lb-close" id="lbNext" aria-label="Next image">Next →</button>
+        </div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ============ DOCUMENTATION ============ -->
-<section class="docs" id="documentation">
-  <div class="wrap">
-    <div class="eyebrow"><span class="live-dot"></span>DELIVERABLES <span class="sep">//</span> ME 190 · SPRING 2026</div>
-    <div class="p-head">
-      <h2>DOCUMENTATION</h2>
-    </div>
-    <p class="lede">Every deliverable from the ME 190 design-build-test build is archived here. Open the dossier to pull the full final report with bill of materials, the engineering poster, and the final presentation deck.</p>
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    <button type="button" class="docs-toggle" id="docsToggle" aria-expanded="false" aria-controls="docsPanel">
-      <span class="dt-ico">&#128196;</span>
-      <span class="dt-label">OPEN THE DOSSIER</span>
-      <span class="dt-hint">final report + BOM · poster · presentation</span>
-    </button>
+      // Sticky header shadow
+      var header = document.getElementById('siteHeader');
+      function updateHeader() {
+        if (header) header.classList.toggle('scrolled', window.scrollY > 12);
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
 
-    <div class="docs-panel" id="docsPanel" aria-hidden="true">
-      <div class="docs-grid">
-        <article class="doc-card" data-kind="report" data-reveal>
-          <div class="dc-idx"><span class="dc-ico">&#128196;</span> 01 // REPORT</div>
-          <h3>Final Report + BOM</h3>
-          <p>The full ME 190 design report — concept, calculations, instrumented data, and the complete bill of materials for the production build.</p>
-          <div class="dc-meta"><b>27 PAGES</b><span>PDF</span></div>
-          <a class="dl" href="downloads/ME190_Final_Report_With_BOM.pdf" download>Download PDF &#8595;</a>
-        </article>
+      // Mobile navigation toggle
+      var navToggle = document.getElementById('navToggle');
+      var primaryNav = document.getElementById('primaryNav');
+      if (navToggle && primaryNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = primaryNav.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        primaryNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            primaryNav.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && primaryNav.classList.contains('open')) {
+            primaryNav.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.focus();
+          }
+        });
+      }
 
-        <article class="doc-card" data-kind="poster" data-reveal>
-          <div class="dc-idx"><span class="dc-ico">&#128200;</span> 02 // POSTER</div>
-          <h3>Engineering Poster</h3>
-          <p>The condensed research poster — one page capturing the problem, the machine, the data, and the outcome for a wall read.</p>
-          <div class="dc-meta"><b>1 PAGE</b><span>PDF</span></div>
-          <a class="dl" href="downloads/ME190_Poster.pdf" download>Download PDF &#8595;</a>
-        </article>
-
-        <article class="doc-card" data-kind="pres" data-reveal>
-          <div class="dc-idx"><span class="dc-ico">&#128250;</span> 03 // DECK</div>
-          <h3>Final Presentation</h3>
-          <p>The closing deck presented to the department — 20 slides walking the design-build-test narrative end to end.</p>
-          <div class="dc-meta"><b>20 SLIDES</b><span>PDF</span></div>
-          <a class="dl" href="downloads/ME190_Final_Presentation.pdf" download>Download PDF &#8595;</a>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="wrap">
-    <div>SIP HAPPENS // ME190 · CSU SACRAMENTO</div>
-    <div class="tail">PULLED AT 9 BAR · SPRING 2026</div>
-  </div>
-</footer>
-
-<!-- ============ ANIMATIONS ============ -->
-<script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // topbar shadow on scroll
-  var bar = document.querySelector('.topbar');
-  function onScroll(){ if(bar) bar.classList.toggle('scrolled', window.scrollY > 10); }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  if (reduce || !('IntersectionObserver' in window)) {
-    // reveal everything immediately, no motion
-    document.querySelectorAll('[data-reveal],.stagger,.hud,.stat').forEach(function(el){ el.classList.add('in'); });
-    return;
-  }
-
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {threshold: 0.15, rootMargin: '0px 0px -6% 0px'});
-
-  document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
-
-  // stagger groups: children fade in, then settle (kills transition-delay so hover stays snappy)
-  document.querySelectorAll('.stagger').forEach(function(group){
-    var gio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        group.classList.add('in');
-        // max child delay ≈ .6s + .6s transition; settle after
-        setTimeout(function(){ group.classList.add('settled'); }, 1500);
-        gio.unobserve(group);
+      // Hero CAD View Switcher
+      var heroImg = document.getElementById('heroRenderImg');
+      var heroFig = document.getElementById('heroFig');
+      var heroCap = document.getElementById('heroCap');
+      var viewBtns = document.querySelectorAll('.view-btn');
+      viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          viewBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          if (heroImg) {
+            heroImg.src = btn.dataset.src;
+            heroImg.alt = btn.dataset.alt;
+          }
+          if (heroFig) heroFig.textContent = btn.dataset.fig;
+          if (heroCap) heroCap.textContent = btn.dataset.cap;
+        });
       });
-    }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
-    gio.observe(group);
-  });
 
-  // HUD gauge sweep + stat bar fill
-  ['.hud', '.stat'].forEach(function(sel){
-    document.querySelectorAll(sel).forEach(function(el){
-      var bio = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if (e.isIntersecting){ el.classList.add('in'); bio.unobserve(el); } });
-      }, {threshold: 0.25});
-      bio.observe(el);
-    });
-  });
-})();
-</script>
+      // Interactive Force & Pressure Simulator
+      var slider = document.getElementById('forceSlider');
+      var sliderVal = document.getElementById('sliderVal');
+      var outHand = document.getElementById('outHand');
+      var outPiston = document.getElementById('outPiston');
+      var outPsi = document.getElementById('outPsi');
+      var gaugeArc = document.getElementById('gaugeArc');
+      var gaugeText = document.getElementById('gaugeText');
+      var gaugeSub = document.getElementById('gaugeSub');
+      var simBtns = document.querySelectorAll('.sim-btn');
 
-<script>
-// Documentation dossier toggle
-(function(){
-  var btn = document.getElementById('docsToggle');
-  var panel = document.getElementById('docsPanel');
-  if(!btn || !panel) return;
-  function setOpen(open){
-    if(open){
-      panel.classList.add('open');
-      panel.setAttribute('aria-hidden','false');
-      btn.setAttribute('aria-expanded','true');
-      btn.querySelector('.dt-label').textContent = 'CLOSE THE DOSSIER';
-      // reveal cards immediately (hidden-panel IO can fire before they're visible)
-      panel.querySelectorAll('.doc-card').forEach(function(c){ c.classList.add('in'); });
-    } else {
-      panel.classList.remove('open');
-      panel.setAttribute('aria-hidden','true');
-      btn.setAttribute('aria-expanded','false');
-      btn.querySelector('.dt-label').textContent = 'OPEN THE DOSSIER';
-      panel.querySelectorAll('.doc-card').forEach(function(c){ c.classList.remove('in'); });
-    }
-  }
-  btn.addEventListener('click', function(){
-    setOpen(!panel.classList.contains('open'));
-  });
-})();
-</script>
+      function updateSim(forceLbf) {
+        var f = Math.max(0, Math.min(12, parseFloat(forceLbf) || 0));
+        var piston = Math.round(f * 50); // ~10 lbf -> ~500 lbf
+        var bar = +(f * 0.9).toFixed(1); // ~10 lbf -> 9.0 bar
+        var psi = Math.round(bar * 14.5038);
 
+        if (slider) slider.value = f;
+        if (sliderVal) sliderVal.textContent = f.toFixed(1) + ' lbf';
+        if (outHand) outHand.textContent = '~' + f.toFixed(1) + ' lbf';
+        if (outPiston) outPiston.textContent = '~' + piston + ' lbf';
+        if (outPsi) outPsi.textContent = '~' + psi + ' psi';
+        if (gaugeText) gaugeText.textContent = bar.toFixed(1) + ' BAR';
+        if (gaugeSub) {
+          var zone = bar >= 8 && bar <= 10 ? 'TARGET ZONE' : (bar < 8 ? 'PRE-INFUSION / RAMP' : 'OVER-PRESSURE');
+          gaugeSub.textContent = '≈ ' + psi + ' PSI · ' + zone;
+        }
+        if (gaugeArc) {
+          var maxArc = 282.7;
+          var pct = Math.min(1, bar / 12);
+          gaugeArc.style.strokeDashoffset = (maxArc * (1 - pct)).toFixed(1);
+        }
+        simBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(Math.abs(parseFloat(b.dataset.force) - f) < 0.15));
+        });
+      }
+
+      if (slider) {
+        slider.addEventListener('input', function () { updateSim(slider.value); });
+      }
+      simBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { updateSim(btn.dataset.force); });
+      });
+      updateSim(10);
+
+      // Spec Tabs
+      var tabs = document.querySelectorAll('.spec-tab');
+      var panels = document.querySelectorAll('.spec-tabpanel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+          panels.forEach(function (p) { p.hidden = true; });
+          tab.setAttribute('aria-selected', 'true');
+          var target = document.getElementById(tab.getAttribute('aria-controls'));
+          if (target) target.hidden = false;
+        });
+      });
+
+      // Gallery Category Filter
+      var filterButtons = document.querySelectorAll('.filter-btn');
+      var galleryCards = document.querySelectorAll('#galleryGrid .gal-card');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.dataset.filter;
+          filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          galleryCards.forEach(function (card) {
+            var show = filter === 'all' || card.dataset.cat === filter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // Video Playback Speed Controls
+      document.querySelectorAll('.speed-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var vid = document.getElementById(btn.dataset.target);
+          if (!vid) return;
+          vid.playbackRate = parseFloat(btn.dataset.rate);
+          btn.parentElement.querySelectorAll('.speed-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
+
+      // Accessible Lightbox
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbTitle = document.getElementById('lbTitle');
+      var lbCap = document.getElementById('lbCap');
+      var lbClose = document.getElementById('lbClose');
+      var lbPrev = document.getElementById('lbPrev');
+      var lbNext = document.getElementById('lbNext');
+      var triggers = Array.prototype.slice.call(document.querySelectorAll('.gal-trigger'));
+      var currentIdx = 0;
+      var lastFocus = null;
+
+      function showLb(idx) {
+        if (!triggers.length) return;
+        currentIdx = (idx + triggers.length) % triggers.length;
+        var t = triggers[currentIdx];
+        var img = t.querySelector('img');
+        lbImg.src = t.dataset.lbSrc;
+        lbImg.alt = img ? img.alt : '';
+        lbTitle.textContent = t.dataset.lbFig;
+        lbCap.textContent = t.dataset.lbCap;
+      }
+      function openLb(idx) {
+        lastFocus = document.activeElement;
+        showLb(idx);
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+        lbClose.focus();
+      }
+      function closeLb() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        if (lastFocus) lastFocus.focus();
+      }
+      triggers.forEach(function (t, i) {
+        t.addEventListener('click', function () { openLb(i); });
+      });
+      if (lbClose) lbClose.addEventListener('click', closeLb);
+      if (lbPrev) lbPrev.addEventListener('click', function () { showLb(currentIdx - 1); });
+      if (lbNext) lbNext.addEventListener('click', function () { showLb(currentIdx + 1); });
+      if (lb) {
+        lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+        document.addEventListener('keydown', function (e) {
+          if (!lb.classList.contains('open')) return;
+          if (e.key === 'Escape') closeLb();
+          if (e.key === 'ArrowLeft') showLb(currentIdx - 1);
+          if (e.key === 'ArrowRight') showLb(currentIdx + 1);
+        });
+      }
+
+      // Scroll Reveal
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 </body>
 </html>
